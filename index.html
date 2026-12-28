@@ -3,661 +3,859 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<meta name="description" content="GS Soluções: catálogos, cardápios, vitrines, guias de hóspede, agendamento, orçamentos, sistemas exclusivos, aplicativos e gestão digital sob demanda para pessoas, autônomos e empresas." />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="GS Soluções: sistemas exclusivos, aplicativo da empresa, CRM simples, automação de atendimento, cardápio e catálogo digital, agendamento e soluções sob medida para transformar atendimento e operação em venda." />
 <link rel="icon" href="data:," />
-<title>GS Soluções — Soluções digitais sob demanda</title>
+<title>GS Soluções | Sistemas, automação e soluções digitais sob medida</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#07182b; --navy-2:#0b2745; --navy-3:#10345c;
-    --mint:#2fe6a7; --mint-soft:#c9f7e6; --mint-deep:#07855f;
-    --bg:#f4f8f7; --surface:#ffffff; --surface-2:#eaf3f1;
-    --ink:#0a1f33; --muted:#4c6274; --line:#d8e6e2;
-    --shadow:0 18px 45px rgba(7,24,43,.14);
+    --bg:#050607;
+    --bg-2:#0a0b0d;
+    --panel:#101214;
+    --panel-2:#16191d;
+    --panel-3:#1c2025;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.18);
+    --ink:#f4f6f7;
+    --soft:#c9d1d8;
+    --muted:#9aa5ae;
+    --faint:#6e7982;
+    --silver:linear-gradient(115deg,#ffffff 0%,#dfe5ea 38%,#98a3ac 62%,#e8edf1 100%);
     --radius:22px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#051221; --surface:#0a2038; --surface-2:#0d2a49;
-      --ink:#f2f8f6; --muted:#a9c0cf; --line:#1c3d5c;
-      --shadow:0 18px 45px rgba(0,0,0,.4);
-    }
+    --shadow:0 24px 60px rgba(0,0,0,.55);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-    font-size:17px; line-height:1.6;
-    padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px);
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
   }
-  h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.62;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 88px);
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:"Archivo","Public Sans",sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
   p{margin:0}
   a{color:inherit}
-  .wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+  button{font:inherit}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+  ::selection{background:#e8edf1;color:#050607}
+  :focus-visible{outline:3px solid #ffffff;outline-offset:3px;border-radius:8px}
+
+  .silver-text{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+
   .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:10px;
-    min-height:54px;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;
-    font:inherit;font-weight:700;text-decoration:none;text-align:center;
-    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:11px;
+    min-height:58px;padding:15px 30px;border-radius:999px;border:0;cursor:pointer;
+    font-weight:700;font-size:1.02rem;text-decoration:none;text-align:center;
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;
   }
   .btn svg{flex:none}
-  .btn-wa{background:var(--mint);color:#04241a;box-shadow:0 10px 28px rgba(47,230,167,.35)}
-  .btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(47,230,167,.45)}
-  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
-  .btn-ghost:hover{border-color:var(--mint);color:var(--mint-soft)}
-  .btn-navy{background:var(--navy-2);color:#fff}
-  .btn-navy:hover{transform:translateY(-2px)}
-  :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
+  .btn-main{background:var(--silver);color:#0a0b0d;box-shadow:0 14px 36px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.9)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1.5px solid var(--line-strong)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08)}
+  .btn-dark{background:#0c0e10;color:#fff;border:1.5px solid var(--line-strong)}
+  .btn-dark:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45)}
 
-  /* ---------- Nav ---------- */
+  /* ---------- Header ---------- */
   header.nav{
-    position:sticky;top:0;z-index:50;
-    background:color-mix(in srgb,var(--navy) 92%,transparent);
-    backdrop-filter:blur(12px);color:#fff;
-    border-bottom:1px solid rgba(255,255,255,.1);
+    position:sticky;top:0;z-index:60;
+    background:rgba(5,6,7,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
   }
-  .nav-in{display:flex;align-items:center;gap:18px;min-height:64px}
-  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.18rem;letter-spacing:-.01em;padding:8px 0}
+  .nav-in{display:flex;align-items:center;gap:20px;min-height:68px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;padding:8px 0}
   .brand-mark{
-    width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
-    background:linear-gradient(140deg,var(--mint),#17b98a);color:#04241a;
-    font-size:1rem;font-weight:800;
+    width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
+    background:var(--silver);color:#0a0b0d;
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:1.02rem;letter-spacing:-.03em;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 22px rgba(255,255,255,.12);
   }
-  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#9fd8c4;line-height:1.2}
+  .brand-name{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.16rem;letter-spacing:-.01em;line-height:1.15}
+  .brand-name small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .nav-links{display:none;gap:4px;margin-left:auto}
-  .nav-links a{text-decoration:none;color:#d7e7ef;font-weight:600;font-size:.95rem;padding:10px 13px;border-radius:999px}
-  .nav-links a:hover{background:rgba(255,255,255,.09);color:#fff}
-  .nav-cta{margin-left:auto;min-height:44px;padding:10px 20px;font-size:.95rem}
-  @media(min-width:860px){ .nav-links{display:flex} .nav-cta{margin-left:14px} }
+  .nav-links a{text-decoration:none;color:var(--soft);font-weight:600;font-size:.95rem;padding:10px 14px;border-radius:999px}
+  .nav-links a:hover{background:rgba(255,255,255,.07);color:#fff}
+  .nav-cta{margin-left:auto;min-height:48px;padding:11px 22px;font-size:.96rem}
+  @media(min-width:920px){ .nav-links{display:flex} .nav-cta{margin-left:16px} }
+  .cta-short{display:none}
+  @media(max-width:640px){
+    .brand-name{font-size:1.02rem;white-space:nowrap}
+    .brand-name small{display:none}
+    .nav-cta{padding:10px 18px;white-space:nowrap}
+    .cta-long{display:none}
+    .cta-short{display:inline}
+  }
 
   /* ---------- Hero ---------- */
   .hero{
-    position:relative;overflow:hidden;color:#fff;
+    position:relative;overflow:hidden;
     background:
-      radial-gradient(720px 460px at 88% -10%,rgba(47,230,167,.28),transparent 62%),
-      radial-gradient(560px 420px at -12% 110%,rgba(23,110,180,.4),transparent 60%),
-      linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 58%,var(--navy-3) 100%);
+      radial-gradient(900px 520px at 85% -12%,rgba(255,255,255,.13),transparent 62%),
+      radial-gradient(640px 460px at -14% 108%,rgba(255,255,255,.07),transparent 60%),
+      linear-gradient(180deg,#0b0c0e 0%,var(--bg) 78%);
   }
-  .hero::after{
-    content:"";position:absolute;inset:auto -10% -46% -10%;height:280px;pointer-events:none;
-    background:radial-gradient(closest-side,rgba(47,230,167,.16),transparent);
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:72px 72px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
+            mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
   }
-  .hero-grid{position:relative;z-index:1;display:grid;gap:44px;padding:56px 0 72px}
-  @media(min-width:960px){ .hero-grid{grid-template-columns:1.08fr .92fr;align-items:center;padding:84px 0 96px} }
+  .hero-grid{position:relative;z-index:1;display:grid;gap:52px;padding:60px 0 78px}
+  @media(min-width:1020px){ .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;padding:96px 0 110px} }
   .hero-badge{
-    display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;
-    border:1px solid rgba(47,230,167,.5);background:rgba(47,230,167,.1);
-    color:var(--mint-soft);font-size:.86rem;font-weight:600;
+    display:inline-flex;align-items:center;gap:10px;padding:9px 17px;border-radius:999px;
+    border:1px solid var(--line-strong);background:rgba(255,255,255,.05);
+    color:var(--soft);font-size:.87rem;font-weight:600;
   }
-  .hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none;animation:pulse 2.2s infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(47,230,167,.55)}55%{box-shadow:0 0 0 8px rgba(47,230,167,0)}}
-  .hero h1{font-size:clamp(2.35rem,7.2vw,4.1rem);font-weight:800;margin:22px 0 18px}
-  .hero h1 .hl{color:var(--mint)}
-  .hero .lead{font-size:clamp(1.05rem,2.6vw,1.22rem);color:#cfe2ec;max-width:34em}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-  .hero-note{margin-top:18px;color:#9db9c9;font-size:.92rem}
-  .hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding:0;list-style:none;color:#d7e7ef;font-size:.95rem;font-weight:600}
-  .hero-points li{display:flex;align-items:center;gap:9px}
-  .hero-points svg{color:var(--mint);flex:none}
+  .hero-badge i{width:8px;height:8px;border-radius:50%;background:#fff;flex:none;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}55%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+  .hero h1{font-size:clamp(2.55rem,7.6vw,4.55rem);font-weight:900;margin:26px 0 20px}
+  .hero .lead{font-size:clamp(1.06rem,2.6vw,1.24rem);color:var(--soft);max-width:35em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+  .hero-actions .btn{flex:1 1 220px}
+  @media(min-width:1020px){ .hero-actions .btn{flex:0 1 auto} }
+  .trust-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;padding:0;list-style:none}
+  .trust-row li{
+    display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.04);
+    color:var(--soft);font-size:.88rem;font-weight:600;
+  }
+  .trust-row svg{color:#fff;flex:none}
 
-  /* phone mockup */
-  .phone-zone{display:flex;justify-content:center}
-  .phone{
-    width:min(330px,88vw);border-radius:42px;padding:12px;position:relative;
-    background:#0d1c2c;border:1px solid rgba(255,255,255,.18);
-    box-shadow:0 34px 80px rgba(0,0,0,.5);
-    transform:rotate(2.5deg);
+  /* hero dashboard mock */
+  .stage{position:relative}
+  .dash{
+    position:relative;border-radius:26px;padding:22px;
+    background:linear-gradient(165deg,#191d21,#0e1013 70%);
+    border:1px solid var(--line-strong);
+    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.1);
   }
-  .phone-screen{background:#f7fbfa;color:#0a1f33;border-radius:32px;overflow:hidden;font-size:.86rem}
-  .ps-head{background:linear-gradient(140deg,#0b2745,#11406e);color:#fff;padding:20px 20px 16px}
-  .ps-head .shop{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.12rem}
-  .ps-head .sub{color:#a9d8c8;font-size:.78rem;margin-top:2px}
-  .ps-search{margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;color:#cfe2ec;font-size:.8rem}
-  .ps-body{padding:16px}
-  .ps-cat{display:flex;gap:8px;margin-bottom:14px}
-  .ps-cat span{padding:5px 12px;border-radius:999px;background:#e4f0ec;font-weight:600;font-size:.76rem;color:#33566b}
-  .ps-cat span.on{background:#0b2745;color:#fff}
-  .ps-item{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #e2ede9}
-  .ps-item:last-of-type{border-bottom:0}
-  .ps-thumb{width:52px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff}
-  .t1{background:linear-gradient(140deg,#f2a65a,#d96f32)} .t2{background:linear-gradient(140deg,#2fbfa0,#0d7a63)} .t3{background:linear-gradient(140deg,#5b8dd9,#2c4f8f)}
-  .ps-item b{display:block;font-size:.9rem;line-height:1.3}
-  .ps-item small{color:#5c7484}
-  .ps-price{margin-left:auto;text-align:right}
-  .ps-price b{color:#07855f}
-  .ps-add{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0b2745;color:#fff;font-weight:700;margin-top:3px}
-  .ps-order{margin:14px 16px 18px;background:var(--mint);color:#04241a;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
-  .ps-order small{display:block;font-weight:600;opacity:.75}
+  .dash-top{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+  .dash-top i{width:11px;height:11px;border-radius:50%;background:#3a4149}
+  .dash-top i:first-child{background:#e8edf1}
+  .dash-top span{margin-left:10px;color:var(--muted);font-size:.82rem;font-weight:600;letter-spacing:.04em}
+  .dash-title{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.28rem;margin-bottom:4px}
+  .dash-sub{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+  .dash-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .dash-col{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .dash-col h4{margin:0 0 12px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-family:"Public Sans",sans-serif}
+  .dash-card{background:var(--panel-3);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:9px;font-size:.8rem;line-height:1.4}
+  .dash-card:last-child{margin-bottom:0}
+  .dash-card b{display:block;font-size:.84rem}
+  .dash-card small{color:var(--muted)}
+  .dash-card .pill{display:inline-block;margin-top:7px;padding:2px 9px;border-radius:999px;background:#e8edf1;color:#0a0b0d;font-size:.68rem;font-weight:800}
+  .dash-card .pill.dim{background:rgba(255,255,255,.12);color:var(--soft)}
+  .dash-bars{display:flex;align-items:flex-end;gap:8px;height:74px;margin-top:18px;padding:16px 16px 0;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px}
+  .dash-bars i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#f2f5f7,#7d8892);opacity:.9;transform-origin:bottom;animation:grow 2.6s ease-in-out infinite alternate}
+  .dash-bars i:nth-child(2n){animation-delay:.5s;opacity:.55}
+  .dash-bars i:nth-child(3n){animation-delay:1s;opacity:.75}
+  @keyframes grow{from{transform:scaleY(.82)}to{transform:scaleY(1)}}
   .float-card{
-    position:absolute;z-index:2;background:#fff;color:#0a1f33;border-radius:16px;
-    box-shadow:0 18px 40px rgba(0,0,0,.32);padding:12px 16px;font-size:.82rem;max-width:230px;
+    position:absolute;z-index:2;border-radius:16px;padding:13px 17px;font-size:.84rem;max-width:238px;
+    background:rgba(22,25,29,.94);border:1px solid var(--line-strong);
+    box-shadow:0 20px 44px rgba(0,0,0,.6);backdrop-filter:blur(8px);
   }
-  .float-card b{display:block;font-size:.88rem}
-  .float-card .ok{color:#07855f;font-weight:700}
-  .fc-1{top:6%;left:-4%}
-  .fc-2{bottom:9%;right:-4%}
-  @media(max-width:520px){ .fc-1{left:0} .fc-2{right:0} .float-card{max-width:196px;padding:10px 13px} }
+  .float-card b{display:block;font-size:.9rem}
+  .float-card .ok{color:#fff;font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+  .float-card p{color:var(--muted)}
+  .fc-1{top:-22px;right:6px}
+  .fc-2{bottom:-24px;left:6px}
+  @media(max-width:560px){
+    .dash{padding:18px}
+    .dash-cols{grid-template-columns:1fr 1fr}
+    .dash-col:last-child{display:none}
+    .float-card{max-width:200px;padding:11px 14px}
+    .fc-1{top:-16px;right:0}
+    .fc-2{bottom:-18px;left:0}
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee{border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden;padding:18px 0}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 34s linear infinite}
+  .marquee-track span{
+    display:inline-flex;align-items:center;gap:26px;padding-right:26px;white-space:nowrap;
+    font-family:"Archivo",sans-serif;font-weight:700;font-size:1rem;color:var(--soft);letter-spacing:.01em;
+  }
+  .marquee-track span::after{content:"";width:7px;height:7px;border-radius:50%;background:#8b96a0;flex:none}
+  @keyframes scroll{to{transform:translateX(-50%)}}
 
   /* ---------- Sections ---------- */
-  section{padding:72px 0}
-  @media(min-width:960px){ section{padding:96px 0} }
-  .sec-head{max-width:42em;margin-bottom:42px}
-  .sec-head h2{font-size:clamp(1.85rem,4.6vw,2.7rem);font-weight:800;margin-bottom:14px}
-  .sec-head p{color:var(--muted);font-size:1.06rem}
-  .kicker{color:var(--mint-deep);font-weight:700;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
-  @media (prefers-color-scheme: dark){ .kicker{color:var(--mint)} }
+  section{padding:76px 0}
+  @media(min-width:1020px){ section{padding:104px 0} }
+  .sec-head{max-width:44em;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(2rem,5vw,3.05rem);font-weight:900;margin-bottom:15px}
+  .sec-head p{color:var(--muted);font-size:1.08rem}
+  .sec-num{
+    display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.16em;color:var(--muted);
+  }
+  .sec-num::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.55),transparent)}
 
-  /* selector */
-  .picker{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
-  @media(min-width:760px){ .picker{padding:38px} }
-  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  /* ---------- Segment selector ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
   .chip{
-    font:inherit;font-weight:600;font-size:.98rem;cursor:pointer;min-height:48px;
-    padding:11px 20px;border-radius:999px;border:1.5px solid var(--line);
-    background:var(--surface-2);color:var(--ink);transition:all .16s ease;
+    font-weight:700;font-size:.98rem;cursor:pointer;min-height:52px;
+    padding:12px 22px;border-radius:999px;border:1.5px solid var(--line-strong);
+    background:var(--panel);color:var(--soft);
+    transition:all .16s ease;
   }
-  .chip:hover{border-color:var(--mint-deep)}
-  .chip[aria-pressed="true"]{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
-  .picker-out{margin-top:26px;display:grid;gap:20px}
-  @media(min-width:820px){ .picker-out{grid-template-columns:1fr auto;align-items:center} }
-  .picker-out h3{font-size:1.45rem;margin-bottom:8px}
-  .picker-out p{color:var(--muted);max-width:36em}
-  .picker-out .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .picker-out .tags span{background:var(--mint-soft);color:#065f45;font-size:.82rem;font-weight:700;padding:5px 12px;border-radius:999px}
-  @media (prefers-color-scheme: dark){ .picker-out .tags span{background:#0c3a2c;color:var(--mint-soft)} }
-
-  /* services */
-  .grid{display:grid;gap:18px}
-  @media(min-width:700px){ .grid.c3{grid-template-columns:repeat(2,1fr)} }
-  @media(min-width:1020px){ .grid.c3{grid-template-columns:repeat(3,1fr)} }
-  .card{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:28px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  .chip:hover{border-color:rgba(255,255,255,.5);color:#fff;transform:translateY(-1px)}
+  @media(max-width:640px){
+    .chips{gap:8px}
+    .chip{font-size:.9rem;min-height:48px;padding:10px 16px}
   }
-  .card:hover{transform:translateY(-4px);border-color:var(--mint);box-shadow:var(--shadow)}
-  .card .icon{
-    width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;
-    background:linear-gradient(140deg,var(--navy-2),var(--navy-3));color:var(--mint);
-  }
-  .card h3{font-size:1.22rem;margin-bottom:9px}
-  .card p{color:var(--muted);font-size:.98rem}
-  .card .for{margin-top:16px;font-size:.85rem;font-weight:700;color:var(--mint-deep)}
-  @media (prefers-color-scheme: dark){ .card .for{color:var(--mint)} }
-
-  /* featured services: sistemas e aplicativo */
-  .featured{display:grid;gap:18px;margin-top:18px}
-  @media(min-width:860px){ .featured{grid-template-columns:1fr 1fr} }
-  .feature-card{
-    position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:32px;
+  .chip[aria-pressed="true"]{background:var(--silver);border-color:transparent;color:#0a0b0d;box-shadow:0 12px 30px rgba(255,255,255,.16)}
+  .seg-panel{
+    position:relative;overflow:hidden;border-radius:28px;padding:30px;
     background:
-      radial-gradient(420px 260px at 100% -10%,rgba(47,230,167,.3),transparent 62%),
-      linear-gradient(155deg,var(--navy-2),var(--navy-3));
-    display:flex;flex-direction:column;
+      radial-gradient(560px 320px at 100% -20%,rgba(255,255,255,.12),transparent 62%),
+      linear-gradient(160deg,var(--panel-2),var(--panel) 72%);
+    border:1px solid var(--line-strong);box-shadow:var(--shadow);
   }
-  .feature-card .icon{
-    width:58px;height:58px;border-radius:17px;display:grid;place-items:center;margin-bottom:20px;
-    background:rgba(47,230,167,.16);border:1px solid rgba(47,230,167,.45);color:var(--mint);
-  }
-  .feature-card .tag{
-    position:absolute;top:26px;right:26px;padding:6px 13px;border-radius:999px;
-    border:1px solid rgba(47,230,167,.55);color:var(--mint-soft);
-    font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  }
-  .feature-card h3{font-size:1.5rem;margin-bottom:11px;max-width:12em}
-  .feature-card p{color:#cfe2ec;font-size:1rem}
-  .feature-card ul{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:11px;color:#e3f0f5;font-weight:600;font-size:.96rem}
-  .feature-card li{display:flex;gap:11px;align-items:flex-start}
-  .feature-card li svg{color:var(--mint);flex:none;margin-top:3px}
-  .feature-card .btn{align-self:flex-start;margin-top:auto}
-  @media(max-width:520px){ .feature-card{padding:26px} .feature-card .tag{position:static;align-self:flex-start;margin-bottom:16px;order:-1} }
+  @media(min-width:820px){ .seg-panel{padding:44px} }
+  .seg-grid{display:grid;gap:30px}
+  @media(min-width:920px){ .seg-grid{grid-template-columns:1.15fr .85fr;gap:48px;align-items:start} }
+  .seg-panel h3{font-size:clamp(1.55rem,3.6vw,2.1rem);font-weight:900;margin-bottom:14px}
+  .seg-label{font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .seg-problem{color:var(--soft);font-size:1.05rem;margin-bottom:24px}
+  .seg-solution{color:var(--soft);font-size:1.05rem}
+  .seg-solution b{color:#fff}
+  .seg-tags{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 30px;padding:0;list-style:none}
+  .seg-tags li{padding:8px 15px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);font-size:.87rem;font-weight:700;color:var(--ink)}
+  .seg-side{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .seg-side h4{margin:0 0 16px;font-family:"Archivo",sans-serif;font-size:1.02rem;font-weight:800}
+  .seg-side ul{list-style:none;margin:0;padding:0;display:grid;gap:13px;color:var(--soft);font-size:.97rem}
+  .seg-side li{display:flex;gap:11px;align-items:flex-start}
+  .seg-side svg{color:#fff;flex:none;margin-top:3px}
+  .seg-fade{transition:opacity .22s ease,transform .22s ease}
+  .seg-fade.switching{opacity:0;transform:translateY(8px)}
 
-  /* steps */
-  .steps-sec{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 70%,var(--navy-3) 100%);color:#fff}
-  .steps-sec .sec-head p{color:#b9d2df}
-  .steps-sec .kicker{color:var(--mint)}
-  .steps{display:grid;gap:18px;counter-reset:step}
+  /* ---------- Solutions grid ---------- */
+  .grid{display:grid;gap:16px}
+  @media(min-width:700px){ .grid.c3{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:1060px){ .grid.c3{grid-template-columns:repeat(3,1fr)} }
+  @media(min-width:700px){ .grid.c4{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:1060px){ .grid.c4{grid-template-columns:repeat(4,1fr)} }
+  .card{
+    position:relative;overflow:hidden;border-radius:var(--radius);padding:28px;
+    background:linear-gradient(165deg,var(--panel-2),var(--panel) 75%);
+    border:1px solid var(--line);
+    transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;
+    background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 65%);
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:var(--shadow)}
+  .card:hover::before{opacity:1}
+  .card .icon{
+    width:56px;height:56px;border-radius:17px;display:grid;place-items:center;margin-bottom:20px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line-strong);color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .card .card-num{position:absolute;top:24px;right:26px;font-family:"Archivo",sans-serif;font-weight:800;font-size:.85rem;color:var(--faint);letter-spacing:.1em}
+  .card h3{font-size:1.24rem;font-weight:800;margin-bottom:10px;position:relative}
+  .card p{color:var(--muted);font-size:.98rem;position:relative}
+  .card .for{margin-top:18px;font-size:.86rem;font-weight:700;color:var(--soft)}
+
+  /* ---------- Demos ---------- */
+  .demos-sec{background:var(--bg-2);border-block:1px solid var(--line)}
+  .demo-card{display:flex;flex-direction:column}
+  .demo-preview{
+    border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35);
+    padding:18px;margin-bottom:22px;font-size:.85rem;min-height:158px;
+  }
+  .demo-preview .dp-title{font-family:"Archivo",sans-serif;font-weight:800;font-size:.98rem;margin-bottom:3px}
+  .demo-preview .dp-sub{color:var(--muted);font-size:.78rem;margin-bottom:13px}
+  .demo-preview .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.12);color:var(--soft)}
+  .demo-preview .row:last-of-type{border-bottom:0}
+  .demo-preview .row b{color:#fff;white-space:nowrap}
+  .demo-preview .pill{display:inline-block;background:#e8edf1;color:#0a0b0d;border-radius:999px;padding:3px 11px;font-size:.7rem;font-weight:800;margin:0 5px 9px 0}
+  .demo-preview .pill.dim{background:rgba(255,255,255,.12);color:var(--soft)}
+  .demo-preview .dp-cta{margin-top:13px;background:var(--silver);color:#0a0b0d;font-weight:800;text-align:center;border-radius:11px;padding:10px}
+  .demo-tag{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  .demo-card h3{font-size:1.22rem;font-weight:800;margin-bottom:9px}
+  .demo-card>p{color:var(--muted);font-size:.97rem;margin-bottom:22px}
+  .demo-card .btn{margin-top:auto;width:100%}
+
+  /* dialog */
+  dialog.demo-dialog{
+    width:min(640px,calc(100% - 28px));max-height:calc(100dvh - 40px);overflow:auto;
+    border:1px solid var(--line-strong);border-radius:26px;padding:0;
+    background:linear-gradient(170deg,#171b1f,#0c0e10 75%);color:var(--ink);
+    box-shadow:0 40px 100px rgba(0,0,0,.75);
+  }
+  dialog.demo-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+  .dlg-head{display:flex;align-items:flex-start;gap:16px;padding:26px 26px 0}
+  .dlg-head h3{font-size:1.5rem;font-weight:900}
+  .dlg-head p{color:var(--muted);font-size:.94rem;margin-top:6px}
+  .dlg-close{
+    margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;cursor:pointer;
+    border:1px solid var(--line-strong);background:rgba(255,255,255,.06);color:#fff;
+    display:grid;place-items:center;font-size:1.25rem;line-height:1;
+  }
+  .dlg-close:hover{background:rgba(255,255,255,.14)}
+  .dlg-body{padding:24px 26px 28px}
+  .dlg-note{
+    display:flex;gap:10px;align-items:flex-start;border:1px dashed var(--line-strong);
+    border-radius:14px;padding:13px 16px;color:var(--soft);font-size:.9rem;margin-bottom:22px;
+    background:rgba(255,255,255,.04);
+  }
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:8px}
+  .field select,.field input[type="text"],.field input[type="time"],.field input[type="number"],.field input[type="search"]{
+    width:100%;min-height:54px;border-radius:14px;border:1.5px solid var(--line-strong);
+    background:#0a0c0e;color:#fff;padding:13px 16px;font:inherit;font-size:1rem;
+  }
+  .field select:focus,.field input:focus{border-color:#fff;outline:none}
+  .field-row{display:grid;gap:14px}
+  @media(min-width:560px){ .field-row{grid-template-columns:1fr 1fr} }
+  .preview-box{
+    border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.4);
+    padding:18px;white-space:pre-wrap;font-size:.97rem;color:var(--soft);min-height:96px;margin:18px 0;
+  }
+  .preview-box b{color:#fff}
+  .dlg-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .dlg-actions .btn{flex:1 1 200px}
+  .qty-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .qty-row:last-of-type{border-bottom:0}
+  .qty-row .qi{flex:1}
+  .qty-row .qi b{display:block}
+  .qty-row .qi small{color:var(--muted)}
+  .qty-ctrl{display:flex;align-items:center;gap:12px}
+  .qty-btn{
+    width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:1.3rem;font-weight:700;
+    border:1.5px solid var(--line-strong);background:rgba(255,255,255,.06);color:#fff;
+    display:grid;place-items:center;
+  }
+  .qty-btn:hover{background:rgba(255,255,255,.15)}
+  .qty-num{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.15rem;min-width:26px;text-align:center}
+  .guest-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .guest-row:last-of-type{border-bottom:0}
+  .guest-row .gi{flex:1}
+  .guest-row .gi b{display:block}
+  .guest-row .gi small{color:var(--muted)}
+  .presence-btn{
+    min-height:48px;padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700;font-size:.9rem;
+    border:1.5px solid var(--line-strong);background:transparent;color:var(--soft);white-space:nowrap;
+  }
+  .presence-btn[aria-pressed="true"]{background:var(--silver);color:#0a0b0d;border-color:transparent}
+  .progress{height:12px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:14px 0 8px}
+  .progress i{display:block;height:100%;width:0;border-radius:999px;background:var(--silver);transition:width .35s ease}
+  .counter-line{color:var(--soft);font-weight:600;font-size:.95rem}
+  .counter-line b{color:#fff}
+  .tabs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+  .tab-btn{
+    min-height:48px;padding:10px 19px;border-radius:999px;cursor:pointer;font-weight:700;font-size:.94rem;
+    border:1.5px solid var(--line-strong);background:transparent;color:var(--soft);
+  }
+  .tab-btn[aria-selected="true"]{background:var(--silver);color:#0a0b0d;border-color:transparent}
+  .tab-panel{border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.35);padding:20px;color:var(--soft)}
+  .tab-panel h4{margin:0 0 8px;font-family:"Archivo",sans-serif;color:#fff;font-size:1.08rem}
+  .tab-panel ul{margin:10px 0 0;padding-left:20px;display:grid;gap:7px}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;gap:16px}
   @media(min-width:760px){ .steps{grid-template-columns:repeat(2,1fr)} }
   @media(min-width:1080px){ .steps{grid-template-columns:repeat(4,1fr)} }
-  .step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:28px}
-  .step .num{
-    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2rem;color:var(--mint);
-    display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  .step{
+    position:relative;border-radius:var(--radius);padding:30px 28px;
+    background:linear-gradient(165deg,var(--panel-2),var(--panel) 78%);
+    border:1px solid var(--line);
   }
-  .step .num::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(47,230,167,.6),transparent)}
-  .step h3{font-size:1.18rem;margin-bottom:9px}
-  .step p{color:#c3d8e3;font-size:.97rem}
+  .step .num{
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:2.5rem;line-height:1;
+    display:flex;align-items:center;gap:14px;margin-bottom:18px;
+  }
+  .step .num::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(255,255,255,.5),transparent)}
+  .step h3{font-size:1.2rem;font-weight:800;margin-bottom:10px}
+  .step p{color:var(--muted);font-size:.97rem}
 
-  /* examples */
-  .examples{display:grid;gap:20px}
-  @media(min-width:760px){ .examples{grid-template-columns:repeat(2,1fr)} }
-  @media(min-width:1080px){ .examples{grid-template-columns:repeat(4,1fr)} }
-  .example{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
-  .example:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-  .ex-preview{padding:20px 20px 6px;min-height:196px}
-  .mini{background:#f7fbfa;color:#0a1f33;border:1px solid #e0ece8;border-radius:18px;padding:16px;font-size:.8rem;box-shadow:0 10px 24px rgba(7,24,43,.08)}
-  .mini .m-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:.98rem;margin-bottom:3px}
-  .mini .m-sub{color:#5c7484;font-size:.74rem;margin-bottom:12px}
-  .mini .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #dce8e3}
-  .mini .row:last-of-type{border-bottom:0}
-  .mini .row b{color:#07855f;white-space:nowrap}
-  .mini .pill{display:inline-block;background:#0b2745;color:#fff;border-radius:999px;padding:3px 10px;font-size:.7rem;font-weight:700;margin:0 4px 8px 0}
-  .mini .pill.alt{background:#e4f0ec;color:#33566b}
-  .mini .cta{margin-top:12px;background:var(--mint);color:#04241a;font-weight:700;text-align:center;border-radius:11px;padding:9px}
-  .mini .slot{display:inline-block;border:1.5px solid #bcd8ce;border-radius:9px;padding:4px 9px;margin:0 4px 7px 0;font-weight:600}
-  .mini .slot.on{background:#0b2745;color:#fff;border-color:#0b2745}
-  .ex-body{padding:20px 24px 26px}
-  .ex-body h3{font-size:1.16rem;margin-bottom:8px}
-  .ex-body p{color:var(--muted);font-size:.95rem}
-  .ex-tag{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mint-deep);margin-bottom:9px}
-  @media (prefers-color-scheme: dark){ .ex-tag{color:var(--mint)} }
-
-  /* differentials */
+  /* ---------- Diferenciais ---------- */
   .diff{display:grid;gap:36px;align-items:start}
-  @media(min-width:960px){ .diff{grid-template-columns:.9fr 1.1fr} }
+  @media(min-width:1020px){ .diff{grid-template-columns:.92fr 1.08fr;gap:56px} }
   .diff-list{display:grid;gap:14px;padding:0;margin:0;list-style:none}
-  .diff-list li{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
-  .diff-list .tick{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--mint-soft);color:#065f45}
-  @media (prefers-color-scheme: dark){ .diff-list .tick{background:#0c3a2c;color:var(--mint)} }
-  .diff-list b{display:block;margin-bottom:3px}
-  .diff-list p{color:var(--muted);font-size:.96rem}
-  .about-card{background:linear-gradient(155deg,var(--navy-2),var(--navy-3));color:#fff;border-radius:28px;padding:34px;position:relative;overflow:hidden}
-  .about-card::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-110px;top:-110px;background:radial-gradient(closest-side,rgba(47,230,167,.35),transparent)}
-  .about-card h3{font-size:1.6rem;margin-bottom:14px;position:relative;z-index:1}
-  .about-card p{color:#cfe2ec;position:relative;z-index:1}
+  .diff-list li{
+    display:flex;gap:17px;border-radius:18px;padding:24px;
+    background:linear-gradient(165deg,var(--panel-2),var(--panel) 80%);
+    border:1px solid var(--line);
+  }
+  .diff-list .tick{
+    flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+    background:var(--silver);color:#0a0b0d;
+  }
+  .diff-list b{display:block;font-family:"Archivo",sans-serif;font-size:1.06rem;margin-bottom:4px}
+  .diff-list p{color:var(--muted);font-size:.97rem}
+  .about-card{
+    position:relative;overflow:hidden;border-radius:28px;padding:36px;margin-top:30px;
+    background:
+      radial-gradient(420px 280px at 105% -15%,rgba(255,255,255,.16),transparent 62%),
+      linear-gradient(160deg,#1b1f24,#0d0f12 75%);
+    border:1px solid var(--line-strong);box-shadow:var(--shadow);
+  }
+  .about-card h3{font-size:1.62rem;font-weight:900;margin-bottom:14px}
+  .about-card p{color:var(--soft)}
   .about-card p + p{margin-top:14px}
-  .about-card .sign{margin-top:24px;font-weight:700;position:relative;z-index:1}
-  .about-card .sign small{display:block;color:#9fd8c4;font-weight:600}
+  .about-card .sign{margin-top:26px;font-weight:800;font-family:"Archivo",sans-serif}
+  .about-card .sign small{display:block;color:var(--muted);font-family:"Public Sans",sans-serif;font-weight:600}
 
-  /* faq */
-  .faq{max-width:820px}
-  details{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+  /* ---------- FAQ ---------- */
+  .faq{max-width:840px}
+  details{
+    border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden;
+    background:linear-gradient(165deg,var(--panel-2),var(--panel) 85%);
+  }
+  details[open]{border-color:var(--line-strong)}
   summary{
     cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
-    padding:20px 24px;font-weight:700;min-height:60px;
+    padding:21px 24px;font-weight:700;font-size:1.02rem;min-height:64px;
   }
   summary::-webkit-details-marker{display:none}
-  summary .plus{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--mint-deep);font-size:1.25rem;font-weight:600;transition:transform .2s ease}
-  details[open] summary .plus{transform:rotate(45deg)}
-  details .answer{padding:0 24px 22px;color:var(--muted)}
-
-  /* final cta */
-  .final{
-    position:relative;overflow:hidden;color:#fff;text-align:center;border-radius:34px;
-    padding:58px 26px;
-    background:
-      radial-gradient(560px 340px at 50% -20%,rgba(47,230,167,.32),transparent 65%),
-      linear-gradient(155deg,var(--navy),var(--navy-3));
+  summary .plus{
+    flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.08);border:1px solid var(--line-strong);color:#fff;
+    font-size:1.3rem;font-weight:600;transition:transform .2s ease;
   }
-  .final h2{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;max-width:18em;margin:0 auto 16px}
-  .final p{color:#cfe2ec;max-width:36em;margin:0 auto 30px}
-  .final .alt{margin-top:20px;color:#9db9c9;font-size:.94rem}
-  .final .alt a{color:var(--mint-soft);font-weight:700;text-decoration:none;padding:6px 2px}
+  details[open] summary .plus{transform:rotate(45deg);background:var(--silver);color:#0a0b0d}
+  details .answer{padding:0 24px 24px;color:var(--muted)}
+
+  /* ---------- Final CTA ---------- */
+  .final{
+    position:relative;overflow:hidden;text-align:center;border-radius:34px;
+    padding:64px 26px;border:1px solid var(--line-strong);
+    background:
+      radial-gradient(640px 380px at 50% -25%,rgba(255,255,255,.18),transparent 65%),
+      linear-gradient(165deg,#191d21,#090a0c 78%);
+    box-shadow:var(--shadow);
+  }
+  .final h2{font-size:clamp(2rem,5.4vw,3.2rem);font-weight:900;max-width:19em;margin:0 auto 17px}
+  .final p{color:var(--soft);max-width:37em;margin:0 auto 34px;font-size:1.08rem}
+  .final .btn{min-width:min(340px,100%)}
+  .final .alt{margin-top:22px;color:var(--muted);font-size:.95rem}
+  .final .alt a{color:#fff;font-weight:700;text-decoration:none;padding:6px 2px}
   .final .alt a:hover{text-decoration:underline}
 
-  footer{padding:44px 0 30px;color:var(--muted);font-size:.94rem}
-  .foot-in{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:30px}
+  footer{padding:48px 0 34px;color:var(--muted);font-size:.95rem}
+  .foot-in{display:flex;flex-wrap:wrap;gap:18px 38px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:32px}
+  .foot-brand{display:flex;align-items:center;gap:12px}
+  .foot-brand .brand-mark{width:36px;height:36px;border-radius:10px;font-size:.88rem}
   .foot-in a{font-weight:700;color:var(--ink);text-decoration:none;padding:8px 0;display:inline-block}
-  .foot-in a:hover{color:var(--mint-deep)}
+  .foot-in a:hover{text-decoration:underline}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 26px}
 
-  /* floating whatsapp */
   .float-wa{
     position:fixed;right:18px;z-index:60;
     bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);
     display:inline-flex;align-items:center;gap:10px;
-    background:#17b98a;color:#fff;font-weight:700;text-decoration:none;
-    padding:15px 22px;border-radius:999px;min-height:56px;
-    box-shadow:0 16px 36px rgba(7,60,44,.4);
+    background:var(--silver);color:#0a0b0d;font-weight:800;text-decoration:none;
+    padding:16px 24px;border-radius:999px;min-height:58px;
+    box-shadow:0 18px 42px rgba(0,0,0,.6),0 8px 24px rgba(255,255,255,.14);
     transition:transform .18s ease;
   }
   .float-wa:hover{transform:translateY(-3px)}
+  @media(max-width:640px){
+    .float-wa{width:60px;height:60px;padding:0;border-radius:50%;justify-content:center}
+    .float-wa .float-label{display:none}
+  }
 
-  /* Content is always visible; reveal only adds a gentle settle when scrolled into view. */
   .reveal{opacity:1}
   @media (prefers-reduced-motion: no-preference){
-    .reveal{transition:transform .6s ease}
-  }
-  .cta-short{display:none}
-  @media(max-width:640px){
-    .brand{font-size:1.05rem;white-space:nowrap}
-    .brand small{display:none}
-    .nav-cta{padding:10px 16px;white-space:nowrap}
-    .cta-long{display:none}
-    .cta-short{display:inline}
-    .float-wa{width:58px;height:58px;padding:0;border-radius:50%;justify-content:center}
-    .float-wa .float-label{display:none}
-    .hero-note{max-width:calc(100% - 72px)}
+    .reveal{transform:translateY(18px);transition:transform .65s ease,opacity .65s ease;opacity:.001}
+    .reveal.in{transform:none;opacity:1}
   }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
+  </defs>
+</svg>
+
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#inicio" aria-label="GS Soluções, voltar ao início">
       <span class="brand-mark" aria-hidden="true">GS</span>
-      <span>GS Soluções<small>Soluções digitais</small></span>
+      <span class="brand-name">GS Soluções<small>Sistemas e automação</small></span>
     </a>
     <nav class="nav-links" aria-label="Seções do site">
-      <a href="#servicos">Serviços</a>
+      <a href="#segmentos">Segmentos</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#demonstracoes">Demonstrações</a>
       <a href="#como-funciona">Como funciona</a>
-      <a href="#exemplos">Exemplos</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="btn btn-wa nav-cta" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20saber%20mais%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>
-      <span class="cta-long">Falar no WhatsApp</span><span class="cta-short">WhatsApp</span>
+    <a class="btn btn-main nav-cta" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+      <svg width="19" height="19" aria-hidden="true"><use href="#i-wa"/></svg>
+      <span class="cta-long">Pedir demonstração</span><span class="cta-short">WhatsApp</span>
     </a>
   </div>
 </header>
 
 <main id="inicio">
 
-  <!-- HERO -->
+  <!-- ABERTURA -->
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
         <span class="hero-badge"><i aria-hidden="true"></i> Atendimento online para todo o Brasil</span>
-        <h1>Seu negócio vendendo e se organizando <span class="hl">pelo celular</span>, sem complicação.</h1>
-        <p class="lead">A GS Soluções cria catálogos, cardápios, vitrines, guias de hóspede, agendamentos, sistemas exclusivos e aplicativos sob medida para pessoas, autônomos e empresas. O cliente pede, agenda ou pede orçamento, e tudo chega organizado no seu WhatsApp.</p>
+        <h1>Transformamos atendimento e operação em <span class="silver-text">venda</span>.</h1>
+        <p class="lead">A GS Soluções cria sistemas, aplicativos, automações e páginas sob medida para o seu negócio atender rápido, organizar a rotina e não perder cliente na conversa. Você vê a demonstração funcionando antes de negociar qualquer coisa.</p>
         <div class="hero-actions">
-          <a class="btn btn-wa" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20saber%20mais%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>
-            Pedir uma proposta
+          <a class="btn btn-main" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+            <svg width="21" height="21" aria-hidden="true"><use href="#i-wa"/></svg>
+            Pedir demonstração
           </a>
-          <a class="btn btn-ghost" href="#exemplos">Ver exemplos</a>
+          <a class="btn btn-ghost" href="#solucoes">
+            Ver soluções
+            <svg width="19" height="19" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
         </div>
-        <p class="hero-note">Valor sob consulta, conforme o escopo. Você sabe exatamente o que será feito antes de começar.</p>
-        <ul class="hero-points">
-          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sob medida, sem pacote engessado</li>
-          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Pensado primeiro para o celular</li>
-          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Prévia para você aprovar</li>
+        <ul class="trust-row">
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg> Demonstração antes de negociar</li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg> Sem precisar passar senha</li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg> Funciona pelo celular</li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg> Manutenção opcional</li>
         </ul>
       </div>
 
-      <div class="phone-zone" aria-hidden="true">
-        <div class="phone">
-          <div class="float-card fc-1"><span class="ok">Novo pedido</span><b>Chegou organizado no WhatsApp</b></div>
-          <div class="phone-screen">
-            <div class="ps-head">
-              <div class="shop">Sua Loja Aqui</div>
-              <div class="sub">Catálogo digital · peça pelo WhatsApp</div>
-              <div class="ps-search">Buscar produto…</div>
+      <div class="stage" aria-hidden="true">
+        <div class="float-card fc-1">
+          <span class="ok">Novo pedido</span>
+          <b>Chegou organizado</b>
+          <p>Itens, horário e contato em uma mensagem só.</p>
+        </div>
+        <div class="dash">
+          <div class="dash-top"><i></i><i></i><i></i><span>painel da sua empresa</span></div>
+          <div class="dash-title">Operação sob controle</div>
+          <p class="dash-sub">Pedidos, orçamentos e retornos em um só lugar.</p>
+          <div class="dash-cols">
+            <div class="dash-col">
+              <h4>Novos</h4>
+              <div class="dash-card"><b>Pedido pelo catálogo</b><small>Cliente montou sozinho</small><br><span class="pill">Responder</span></div>
+              <div class="dash-card"><b>Orçamento solicitado</b><small>Dados completos</small></div>
             </div>
-            <div class="ps-body">
-              <div class="ps-cat"><span class="on">Destaques</span><span>Novidades</span><span>Promoções</span></div>
-              <div class="ps-item">
-                <span class="ps-thumb t1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></span>
-                <span><b>Produto em destaque</b><small>Foto, descrição e opções</small></span>
-                <span class="ps-price"><b>R$ —</b><br><span class="ps-add">+</span></span>
-              </div>
-              <div class="ps-item">
-                <span class="ps-thumb t2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
-                <span><b>Item do cardápio</b><small>Preço por unidade ou por kg</small></span>
-                <span class="ps-price"><b>R$ —</b><br><span class="ps-add">+</span></span>
-              </div>
-              <div class="ps-item">
-                <span class="ps-thumb t3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-                <span><b>Horário disponível</b><small>Agendamento em poucos toques</small></span>
-                <span class="ps-price"><b>Agendar</b><br><span class="ps-add">+</span></span>
-              </div>
+            <div class="dash-col">
+              <h4>Em andamento</h4>
+              <div class="dash-card"><b>Agendamento confirmado</b><small>Horário reservado</small><br><span class="pill dim">Hoje</span></div>
+              <div class="dash-card"><b>Encomenda em produção</b><small>Retirada combinada</small></div>
             </div>
-            <div class="ps-order"><span>Enviar pedido<small>Itens e total já montados</small></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="dash-col">
+              <h4>Para retomar</h4>
+              <div class="dash-card"><b>Orçamento parado</b><small>Mensagem de retorno pronta</small><br><span class="pill">Retomar</span></div>
+              <div class="dash-card"><b>Cliente antigo</b><small>Convite de volta</small></div>
+            </div>
           </div>
-          <div class="float-card fc-2"><span class="ok">Sem aplicativo</span><b>Abre direto pelo link</b></div>
+          <div class="dash-bars">
+            <i style="height:38%"></i><i style="height:55%"></i><i style="height:46%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:80%"></i><i style="height:72%"></i><i style="height:96%"></i>
+          </div>
+        </div>
+        <div class="float-card fc-2">
+          <span class="ok">Sem aplicativo</span>
+          <b>Abre direto pelo link</b>
+          <p>Seu cliente usa sem baixar nada.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SELECTOR -->
-  <section aria-labelledby="picker-title">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track">
+      <span>Sistemas exclusivos</span><span>Aplicativo da empresa</span><span>CRM simples</span><span>Automação de atendimento</span><span>Orçamentos pelo WhatsApp</span><span>Cardápio digital</span><span>Catálogo digital</span><span>Agendamento online</span><span>Guia do hóspede</span><span>Recuperação de vendas</span><span>Painel de controle</span><span>Solução sob medida</span>
+    </div>
+  </div>
+
+  <!-- SEGMENTOS -->
+  <section id="segmentos" aria-labelledby="seg-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="kicker">Comece por aqui</p>
-        <h2 id="picker-title">O que o seu negócio precisa hoje?</h2>
-        <p>Escolha o seu caso e veja a solução que costuma resolver. Depois é só chamar no WhatsApp já com a mensagem pronta.</p>
+        <p class="sec-num">01 · SEGMENTOS</p>
+        <h2 id="seg-title">Qual é o seu tipo de negócio?</h2>
+        <p>Toque no seu segmento e veja o problema que mais aparece nele, a solução que a GS monta e o que entra na entrega. Depois peça a demonstração daquele segmento com um toque.</p>
       </div>
-      <div class="picker reveal">
-        <div class="chips" role="group" aria-label="Tipo de negócio">
-          <button type="button" class="chip" data-case="loja" aria-pressed="true">Loja e varejo</button>
-          <button type="button" class="chip" data-case="comida" aria-pressed="false">Restaurante e encomendas</button>
-          <button type="button" class="chip" data-case="pousada" aria-pressed="false">Pousada e hotel</button>
-          <button type="button" class="chip" data-case="servico" aria-pressed="false">Autônomo e prestador</button>
-          <button type="button" class="chip" data-case="gestao" aria-pressed="false">Organizar a gestão</button>
-          <button type="button" class="chip" data-case="empresa" aria-pressed="false">Sistema ou app para minha empresa</button>
-        </div>
-        <div class="picker-out">
+
+      <div class="chips reveal" role="group" aria-label="Tipo de negócio">
+        <button type="button" class="chip" data-seg="pousada" aria-pressed="true">Pousada e hotel</button>
+        <button type="button" class="chip" data-seg="comida" aria-pressed="false">Restaurante e confeitaria</button>
+        <button type="button" class="chip" data-seg="moda" aria-pressed="false">Loja de moda</button>
+        <button type="button" class="chip" data-seg="transfer" aria-pressed="false">Transporte e transfer</button>
+        <button type="button" class="chip" data-seg="noite" aria-pressed="false">Casa noturna e evento</button>
+        <button type="button" class="chip" data-seg="saude" aria-pressed="false">Autoescola e clínica</button>
+        <button type="button" class="chip" data-seg="outro" aria-pressed="false">Outro negócio</button>
+      </div>
+
+      <div class="seg-panel reveal">
+        <div class="seg-grid seg-fade" id="seg-content">
           <div>
-            <h3 id="picker-h">Vitrine digital que vende pelo WhatsApp</h3>
-            <p id="picker-p">Seus produtos organizados com fotos, preços e categorias. O cliente escolhe com calma, monta o pedido e ele chega pronto na sua conversa, sem aquela troca infinita de mensagens.</p>
-            <div class="tags" id="picker-tags"></div>
+            <h3 id="seg-h"></h3>
+            <p class="seg-label">O problema comum</p>
+            <p class="seg-problem" id="seg-problem"></p>
+            <p class="seg-label">A solução GS</p>
+            <p class="seg-solution" id="seg-solution"></p>
+            <ul class="seg-tags" id="seg-tags"></ul>
+            <a class="btn btn-main" id="seg-cta" href="#" target="_blank" rel="noopener">
+              <svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>
+              <span id="seg-cta-label">Pedir demonstração deste segmento</span>
+            </a>
           </div>
-          <a class="btn btn-wa" id="picker-cta" href="#" target="_blank" rel="noopener">Quero essa solução</a>
+          <aside class="seg-side" aria-label="O que entra na entrega">
+            <h4>O que entra na entrega</h4>
+            <ul id="seg-includes"></ul>
+          </aside>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section id="servicos" aria-labelledby="serv-title" style="padding-top:8px">
+  <!-- SOLUÇÕES -->
+  <section id="solucoes" aria-labelledby="sol-title" style="padding-top:8px">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="kicker">Serviços</p>
-        <h2 id="serv-title">Soluções digitais sob demanda</h2>
-        <p>Nada de sistema gigante que você não usa. A gente monta exatamente a peça que falta no seu dia a dia, e ela pode crescer junto com o negócio.</p>
+        <p class="sec-num">02 · SOLUÇÕES</p>
+        <h2 id="sol-title">Muita opção, <span class="silver-text">uma medida só: a sua</span></h2>
+        <p>Do sistema completo da empresa à página simples que resolve um gargalo, cada solução nasce da sua rotina real. Começa pelo que resolve mais e cresce quando fizer sentido.</p>
       </div>
-      <div class="grid c3">
+
+      <div class="grid c3" id="solutions-grid">
         <article class="card reveal">
-          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div>
-          <h3>Catálogos e cardápios digitais</h3>
-          <p>Produtos e pratos com fotos, descrições e preços, fáceis de atualizar e de compartilhar por link, QR Code ou redes sociais.</p>
-          <p class="for">Para lojas, restaurantes e delivery</p>
+          <span class="card-num">01</span>
+          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 8-2 2.5L10 13M14 8l2 2.5-2 2.5"/></svg></div>
+          <h3>Sistemas exclusivos</h3>
+          <p>Um sistema desenhado para a rotina da sua empresa, reunindo controle, atendimento, vendas e gestão em um só lugar, sem função que ninguém usa.</p>
+          <p class="for">Para empresas que cresceram além da planilha</p>
         </article>
+
         <article class="card reveal">
-          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.7-5h14.6L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M9.5 20v-5h5v5"/></svg></div>
-          <h3>Vitrines de produtos</h3>
-          <p>Uma página bonita para divulgar coleções, lançamentos e datas especiais, com botão direto para fechar a venda no WhatsApp.</p>
-          <p class="for">Para moda, presentes e campanhas</p>
+          <span class="card-num">02</span>
+          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><rect x="10" y="6" width="4" height="4" rx="1"/></svg></div>
+          <h3>Aplicativo da empresa</h3>
+          <p>Um aplicativo com a sua marca para o cliente pedir, agendar e acompanhar pelo celular, e para a equipe trabalhar de onde estiver.</p>
+          <p class="for">Sua marca na tela inicial do cliente</p>
         </article>
+
         <article class="card reveal">
-          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 21v-3M21 21v-3"/></svg></div>
-          <h3>Guia do hóspede para pousadas</h3>
-          <p>Wi-Fi, horários, regras da casa e dicas da região em um link só, para o hóspede consultar sem precisar chamar na recepção.</p>
-          <p class="for">Para pousadas, hotéis e anfitriões</p>
+          <span class="card-num">03</span>
+          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.6.8 2.5 2.4 2.8 4.7"/></svg></div>
+          <h3>CRM simples</h3>
+          <p>Clientes, orçamentos e retornos organizados em um painel fácil de olhar no celular. Nenhum interessado fica esquecido na conversa.</p>
+          <p class="for">Para acompanhar cada oportunidade</p>
         </article>
+
         <article class="card reveal">
-          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></div>
-          <h3>Páginas de encomenda</h3>
-          <p>O cliente monta o pedido com itens, quantidades e data de retirada. Você recebe tudo organizado e confirma em segundos.</p>
-          <p class="for">Para ceias, bolos, marmitas e kits</p>
-        </article>
-        <article class="card reveal">
-          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4"/></svg></div>
-          <h3>Agendamento online</h3>
-          <p>Horários disponíveis na tela do cliente, sem vai e volta de mensagens. Ideal para quem vive de agenda cheia e organizada.</p>
-          <p class="for">Para beleza, saúde e serviços</p>
-        </article>
-        <article class="card reveal">
-          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14h8M8 17.5h5"/></svg></div>
-          <h3>Orçamentos pelo WhatsApp</h3>
-          <p>Formulário inteligente que coleta as informações certas do serviço e entrega o pedido de orçamento pronto para você precificar.</p>
-          <p class="for">Para prestadores e empresas de serviço</p>
-        </article>
-        <article class="card reveal">
-          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
-          <h3>Planilhas e painéis de gestão</h3>
-          <p>Controle de vendas, estoque, encomendas e financeiro em planilhas e painéis simples, feitos para usar no celular sem dor de cabeça.</p>
-          <p class="for">Para quem quer enxergar os números</p>
-        </article>
-        <article class="card reveal">
+          <span class="card-num">04</span>
           <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/></svg></div>
           <h3>Automação de atendimento</h3>
-          <p>Respostas rápidas, mensagens de boas-vindas e roteiros que atendem o cliente na hora, mesmo fora do horário comercial.</p>
+          <p>Respostas rápidas, boas-vindas e roteiros que atendem o cliente na hora, inclusive fora do horário comercial, sem perder o tom humano.</p>
           <p class="for">Para não deixar cliente esperando</p>
         </article>
+
         <article class="card reveal">
+          <span class="card-num">05</span>
+          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14h8M8 17.5h5"/></svg></div>
+          <h3>Orçamentos pelo WhatsApp</h3>
+          <p>Uma ferramenta que coleta as informações certas do serviço e entrega o pedido de orçamento pronto para você precificar e responder rápido.</p>
+          <p class="for">Cotação organizada, resposta mais rápida</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="card-num">06</span>
+          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div>
+          <h3>Cardápio e catálogo digital</h3>
+          <p>Pratos e produtos com fotos, descrições e categorias, fáceis de atualizar e de compartilhar por link, QR Code e redes sociais.</p>
+          <p class="for">Pedido montado pelo próprio cliente</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="card-num">07</span>
+          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4"/></svg></div>
+          <h3>Agendamento online</h3>
+          <p>Horários disponíveis na tela do cliente, sem vai e volta de mensagens e sem horário duplicado na agenda da equipe.</p>
+          <p class="for">Para beleza, saúde, aulas e serviços</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="card-num">08</span>
+          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 21v-3M21 21v-3"/></svg></div>
+          <h3>Guia digital do hóspede</h3>
+          <p>Wi-Fi, horários, regras da casa e dicas da região em um link elegante, para o hóspede consultar sem chamar a recepção toda hora.</p>
+          <p class="for">Para pousadas, hotéis e anfitriões</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="card-num">09</span>
           <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div>
-          <h3>Recuperação de vendas</h3>
+          <h3>Recuperação de vendas e orçamentos</h3>
           <p>Estratégia e roteiros para retomar orçamentos e conversas paradas no WhatsApp e transformar interesse antigo em venda nova.</p>
           <p class="for">Para quem tem conversa parada</p>
         </article>
-      </div>
 
-      <div class="featured">
-        <article class="feature-card reveal">
-          <span class="tag">Sob medida</span>
-          <div class="icon"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 8-2 2.5L10 13M14 8l2 2.5-2 2.5"/></svg></div>
-          <h3>Sistemas exclusivos para sua empresa</h3>
-          <p>Um sistema desenhado para a rotina real da sua empresa, e não o contrário. Controle, atendimento, vendas e gestão em um só lugar, sem pagar por função que ninguém usa e sem depender de planilha solta para cada coisa.</p>
-          <ul>
-            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Clientes, pedidos, estoque e financeiro conectados</li>
-            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>CRM para acompanhar orçamentos e retornos</li>
-            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Automação das tarefas repetidas do dia a dia</li>
-          </ul>
-          <a class="btn btn-wa" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo%21%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20saber%20mais%20sobre%20um%20sistema%20exclusivo%20para%20a%20minha%20empresa.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Quero um sistema exclusivo</a>
+        <article class="card reveal">
+          <span class="card-num">10</span>
+          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
+          <h3>Site e landing page</h3>
+          <p>Uma página profissional que apresenta o seu negócio, mostra o que você vende e leva o visitante direto para a conversa no WhatsApp.</p>
+          <p class="for">Presença profissional na internet</p>
         </article>
 
-        <article class="feature-card reveal">
-          <span class="tag">Com a sua marca</span>
-          <div class="icon"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><rect x="10" y="6" width="4" height="4" rx="1"/></svg></div>
-          <h3>Aplicativo da sua empresa</h3>
-          <p>Um aplicativo com a cara do seu negócio para o cliente pedir, agendar e acompanhar tudo pelo celular. E para a sua equipe consultar, atualizar e atender de onde estiver, sem depender do computador da loja.</p>
-          <ul>
-            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cliente pede, agenda e acompanha pelo celular</li>
-            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Equipe trabalhando de qualquer lugar</li>
-            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sua marca na tela inicial do cliente</li>
-          </ul>
-          <a class="btn btn-wa" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo%21%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20saber%20mais%20sobre%20um%20aplicativo%20para%20a%20minha%20empresa.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Quero um aplicativo</a>
+        <article class="card reveal">
+          <span class="card-num">11</span>
+          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+          <h3>Painel de controle</h3>
+          <p>Vendas, encomendas, estoque e financeiro em um painel simples de enxergar, feito para consultar no celular sem dor de cabeça.</p>
+          <p class="for">Para enxergar os números do negócio</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="card-num">12</span>
+          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
+          <h3>Solução sob medida</h3>
+          <p>Tem um problema que não cabe em nenhuma caixinha? A gente desenha a ferramenta a partir da sua rotina, por etapas, sem complicar.</p>
+          <p class="for">Para o gargalo que só o seu negócio tem</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section id="como-funciona" class="steps-sec" aria-labelledby="steps-title">
+  <!-- DEMONSTRAÇÕES -->
+  <section id="demonstracoes" class="demos-sec" aria-labelledby="demo-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="kicker">Como funciona</p>
-        <h2 id="steps-title">Do primeiro oi à entrega, sem burocracia</h2>
-        <p>Você não precisa entender de tecnologia. Precisa só contar como o seu negócio funciona hoje e onde está doendo.</p>
+        <p class="sec-num">03 · DEMONSTRAÇÕES</p>
+        <h2 id="demo-title">Não acredite na promessa. <span class="silver-text">Teste aqui.</span></h2>
+        <p>Quatro demonstrações clicáveis, com dados fictícios, para você sentir como a solução funciona na mão. A sua é montada com a sua marca, seus itens e suas regras.</p>
+      </div>
+
+      <div class="grid c4">
+        <article class="card demo-card reveal">
+          <div class="demo-preview" aria-hidden="true">
+            <div class="dp-title">Cotação de transfer</div>
+            <div class="dp-sub">Monte e envie em segundos</div>
+            <div class="row"><span>Origem</span><b>Aeroporto</b></div>
+            <div class="row"><span>Destino</span><b>Hotel na praia</b></div>
+            <div class="row"><span>Passageiros</span><b>4 pessoas</b></div>
+            <div class="dp-cta">Gerar cotação</div>
+          </div>
+          <p class="demo-tag">Transporte e transfer</p>
+          <h3>Ferramenta de cotação</h3>
+          <p>Escolha origem, destino e passageiros e veja a mensagem de cotação pronta para enviar ao cliente.</p>
+          <button type="button" class="btn btn-main" data-demo="transfer">
+            <svg width="17" height="17" aria-hidden="true"><use href="#i-play"/></svg>
+            Testar demonstração
+          </button>
+        </article>
+
+        <article class="card demo-card reveal">
+          <div class="demo-preview" aria-hidden="true">
+            <div class="dp-title">Página de encomenda</div>
+            <div class="dp-sub">Monte seu pedido</div>
+            <span class="pill">Ceias</span><span class="pill dim">Bolos</span><span class="pill dim">Salgados</span>
+            <div class="row"><span>Prato principal</span><b>por kg</b></div>
+            <div class="row"><span>Acompanhamentos</span><b>por kg</b></div>
+            <div class="dp-cta">Enviar encomenda</div>
+          </div>
+          <p class="demo-tag">Restaurante e confeitaria</p>
+          <h3>Encomenda sem confusão</h3>
+          <p>Monte um pedido com quantidades e veja como ele chega organizado na conversa da empresa.</p>
+          <button type="button" class="btn btn-main" data-demo="encomenda">
+            <svg width="17" height="17" aria-hidden="true"><use href="#i-play"/></svg>
+            Testar demonstração
+          </button>
+        </article>
+
+        <article class="card demo-card reveal">
+          <div class="demo-preview" aria-hidden="true">
+            <div class="dp-title">Portaria da noite</div>
+            <div class="dp-sub">Aniversariantes e convidados</div>
+            <div class="row"><span>Lista do aniversariante</span><b>conferir</b></div>
+            <div class="row"><span>Presenças confirmadas</span><b>ao vivo</b></div>
+            <div class="row"><span>Benefício por presença</span><b>acompanhar</b></div>
+            <div class="dp-cta">Abrir portaria</div>
+          </div>
+          <p class="demo-tag">Casa noturna e evento</p>
+          <h3>Portaria de aniversariantes</h3>
+          <p>Busque convidados, confirme presenças e veja o contador da noite subir em tempo real.</p>
+          <button type="button" class="btn btn-main" data-demo="portaria">
+            <svg width="17" height="17" aria-hidden="true"><use href="#i-play"/></svg>
+            Testar demonstração
+          </button>
+        </article>
+
+        <article class="card demo-card reveal">
+          <div class="demo-preview" aria-hidden="true">
+            <div class="dp-title">Guia do hóspede</div>
+            <div class="dp-sub">Bem-vindo à pousada</div>
+            <div class="row"><span>Wi-Fi da casa</span><b>ver senha</b></div>
+            <div class="row"><span>Café da manhã</span><b>horários</b></div>
+            <div class="row"><span>O que fazer na região</span><b>dicas</b></div>
+            <div class="dp-cta">Falar com a recepção</div>
+          </div>
+          <p class="demo-tag">Pousada e hotel</p>
+          <h3>Guia digital do hóspede</h3>
+          <p>Navegue pelas abas que o hóspede consulta no celular, sem precisar chamar a recepção.</p>
+          <button type="button" class="btn btn-main" data-demo="guia">
+            <svg width="17" height="17" aria-hidden="true"><use href="#i-play"/></svg>
+            Testar demonstração
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-num">04 · COMO FUNCIONA</p>
+        <h2 id="steps-title">Você vê funcionando <span class="silver-text">antes de decidir</span></h2>
+        <p>Nada de pagar por uma ideia no papel. O processo foi desenhado para você enxergar a solução na sua rotina antes de fechar qualquer coisa.</p>
       </div>
       <div class="steps">
         <article class="step reveal">
-          <div class="num">01</div>
-          <h3>Conversa no WhatsApp</h3>
-          <p>Você conta o problema: pedido perdido, agenda bagunçada, orçamento que não volta. A gente entende antes de propor qualquer coisa.</p>
+          <div class="num"><span class="silver-text">01</span></div>
+          <h3>Conversa</h3>
+          <p>Você conta o problema: pedido perdido, agenda bagunçada, orçamento que não volta. A gente entende a rotina antes de propor qualquer coisa.</p>
         </article>
         <article class="step reveal">
-          <div class="num">02</div>
-          <h3>Proposta sob medida</h3>
-          <p>Você recebe o escopo exato, o prazo e o valor, tudo combinado antes de começar. Sem surpresa no meio do caminho.</p>
+          <div class="num"><span class="silver-text">02</span></div>
+          <h3>Demonstração</h3>
+          <p>Você recebe uma demonstração funcionando, ligada ao seu tipo de negócio, para testar no celular e imaginar no seu dia a dia.</p>
         </article>
         <article class="step reveal">
-          <div class="num">03</div>
-          <h3>Prévia para aprovar</h3>
-          <p>Você vê a solução funcionando com os seus produtos, preços e identidade, e pede os ajustes que quiser antes da entrega.</p>
+          <div class="num"><span class="silver-text">03</span></div>
+          <h3>Personalização</h3>
+          <p>Com a demonstração aprovada, a solução ganha a sua marca, seus itens, suas regras e o seu jeito de atender. Escopo e valor combinados antes.</p>
         </article>
         <article class="step reveal">
-          <div class="num">04</div>
-          <h3>Entrega e uso no dia a dia</h3>
-          <p>Link pronto para divulgar, orientação de uso e a possibilidade de evoluir a solução conforme o negócio cresce.</p>
+          <div class="num"><span class="silver-text">04</span></div>
+          <h3>Entrega e suporte</h3>
+          <p>Link pronto para divulgar, orientação de uso e suporte para ajustar o que precisar. Manutenção contínua é opcional, só se fizer sentido.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- EXAMPLES -->
-  <section id="exemplos" aria-labelledby="ex-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="kicker">Exemplos</p>
-        <h2 id="ex-title">O que pode ser feito para você</h2>
-        <p>Modelos demonstrativos de soluções reais que a GS constrói. A sua é montada com a sua marca, seus itens e suas regras.</p>
-      </div>
-      <div class="examples">
-        <article class="example reveal">
-          <div class="ex-preview" aria-hidden="true">
-            <div class="mini">
-              <div class="m-title">Vitrine da Coleção</div>
-              <div class="m-sub">Novidades da semana</div>
-              <span class="pill">Vestidos</span><span class="pill alt">Conjuntos</span><span class="pill alt">Acessórios</span>
-              <div class="row"><span>Peça em destaque</span><b>consultar</b></div>
-              <div class="row"><span>Tamanhos P ao GG</span><b>em estoque</b></div>
-              <div class="cta">Pedir pelo WhatsApp</div>
-            </div>
-          </div>
-          <div class="ex-body">
-            <p class="ex-tag">Loja de moda</p>
-            <h3>Vitrine que vende no celular</h3>
-            <p>Coleção organizada por categoria, com tamanhos e disponibilidade. A cliente escolhe e chama já sabendo o que quer.</p>
-          </div>
-        </article>
-        <article class="example reveal">
-          <div class="ex-preview" aria-hidden="true">
-            <div class="mini">
-              <div class="m-title">Cardápio de Encomendas</div>
-              <div class="m-sub">Monte seu pedido</div>
-              <div class="row"><span>Prato principal (kg)</span><b>por kg</b></div>
-              <div class="row"><span>Acompanhamentos</span><b>por kg</b></div>
-              <div class="row"><span>Sobremesas</span><b>unidade</b></div>
-              <div class="cta">Enviar encomenda</div>
-            </div>
-          </div>
-          <div class="ex-body">
-            <p class="ex-tag">Restaurante e ceias</p>
-            <h3>Encomenda sem confusão</h3>
-            <p>Itens por quilo ou unidade, quantidades e data de retirada. O pedido chega completo, sem precisar perguntar tudo de novo.</p>
-          </div>
-        </article>
-        <article class="example reveal">
-          <div class="ex-preview" aria-hidden="true">
-            <div class="mini">
-              <div class="m-title">Guia do Hóspede</div>
-              <div class="m-sub">Bem-vindo à pousada</div>
-              <div class="row"><span>Wi-Fi da casa</span><b>ver senha</b></div>
-              <div class="row"><span>Café da manhã</span><b>horários</b></div>
-              <div class="row"><span>O que fazer na região</span><b>dicas</b></div>
-              <div class="cta">Falar com a recepção</div>
-            </div>
-          </div>
-          <div class="ex-body">
-            <p class="ex-tag">Pousada</p>
-            <h3>Hóspede bem informado</h3>
-            <p>Tudo que o hóspede pergunta, respondido em um link elegante. Menos interrupção para a equipe, mais encanto para quem chega.</p>
-          </div>
-        </article>
-        <article class="example reveal">
-          <div class="ex-preview" aria-hidden="true">
-            <div class="mini">
-              <div class="m-title">Agende seu horário</div>
-              <div class="m-sub">Escolha o melhor momento</div>
-              <span class="slot">09:00</span><span class="slot on">10:30</span><span class="slot">14:00</span><span class="slot">15:30</span>
-              <div class="row"><span>Serviço escolhido</span><b>confirmar</b></div>
-              <div class="cta">Confirmar agendamento</div>
-            </div>
-          </div>
-          <div class="ex-body">
-            <p class="ex-tag">Autônomo</p>
-            <h3>Agenda que se organiza sozinha</h3>
-            <p>O cliente escolhe serviço e horário, e você recebe a confirmação pronta. Sem agenda de papel, sem horário duplicado.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- DIFFERENTIALS -->
+  <!-- DIFERENCIAIS -->
   <section aria-labelledby="diff-title" style="padding-top:8px">
     <div class="wrap diff">
       <div class="reveal">
-        <p class="kicker">Por que a GS</p>
-        <h2 id="diff-title" style="font-size:clamp(1.85rem,4.6vw,2.7rem);font-weight:800;margin-bottom:16px">Tecnologia com conversa de gente</h2>
-        <p style="color:var(--muted);font-size:1.06rem;margin-bottom:28px">A GS Soluções nasceu para resolver o problema real de quem vende e atende pelo celular todos os dias, sem empurrar sistema caro nem pacote que você não precisa.</p>
+        <p class="sec-num">05 · POR QUE A GS</p>
+        <h2 id="diff-title" style="font-size:clamp(2rem,5vw,3.05rem);font-weight:900;margin-bottom:16px">Tecnologia com conversa de gente</h2>
+        <p style="color:var(--muted);font-size:1.08rem">A GS Soluções nasceu para resolver o problema real de quem vende e atende pelo celular todos os dias, sem empurrar sistema caro nem pacote que você não precisa.</p>
         <div class="about-card">
           <h3>Você fala direto com quem constrói</h3>
           <p>Nada de robô de suporte ou formulário que some no vazio. A conversa é direta, a proposta é clara e a solução é desenhada para o seu jeito de trabalhar.</p>
@@ -667,76 +865,92 @@
       </div>
       <ul class="diff-list">
         <li class="reveal">
-          <span class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <div><b>Feito sob medida</b><p>Cada solução nasce do seu processo real, não de um molde genérico. Você paga pelo que usa, nada além.</p></div>
+          <span class="tick"><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <div><b>Demonstração antes de negociar</b><p>Você testa a solução funcionando no seu celular antes de falar de valor. Decisão com os olhos, não com promessa.</p></div>
         </li>
         <li class="reveal">
-          <span class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <div><b>Pensado para o celular</b><p>Seu cliente abre pelo link, sem baixar aplicativo e sem criar conta. Simples para ele, organizado para você.</p></div>
+          <span class="tick"><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <div><b>Solução adaptada à sua rotina</b><p>Cada entrega nasce do seu processo real, não de um molde genérico. Você paga pelo que usa, nada além.</p></div>
         </li>
         <li class="reveal">
-          <span class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <div><b>Pedido chega pronto</b><p>Itens, quantidades, horário ou dados do orçamento já montados na mensagem. Você só confirma e atende.</p></div>
+          <span class="tick"><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <div><b>Manutenção opcional</b><p>Atualizações e suporte contínuo só se fizerem sentido para o seu momento. Sem mensalidade empurrada e sem fidelidade forçada.</p></div>
         </li>
         <li class="reveal">
-          <span class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <div><b>Escopo e valor combinados antes</b><p>Você sabe o que será entregue, em quanto tempo e por quanto, antes de qualquer compromisso.</p></div>
+          <span class="tick"><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <div><b>Sem prender o cliente</b><p>Sem contrato de gaveta e sem dependência criada de propósito. A relação continua porque funciona, não porque você ficou preso.</p></div>
         </li>
         <li class="reveal">
-          <span class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <div><b>Cresce com o negócio</b><p>Começa simples e evolui: novos itens, novas páginas, automações e painéis quando fizer sentido.</p></div>
+          <span class="tick"><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <div><b>Tudo continua na sua conta</b><p>Seus canais, seus contatos e suas informações seguem sob o seu controle. A GS constrói e orienta, a casa continua sendo sua.</p></div>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- DÚVIDAS -->
   <section id="duvidas" aria-labelledby="faq-title" style="padding-top:8px">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="kicker">Dúvidas frequentes</p>
+        <p class="sec-num">06 · DÚVIDAS FREQUENTES</p>
         <h2 id="faq-title">Perguntas de quem está chegando</h2>
       </div>
       <div class="faq">
         <details class="reveal">
           <summary>Quanto custa uma solução?<span class="plus" aria-hidden="true">+</span></summary>
-          <p class="answer">O valor é sob consulta, porque depende do escopo: quantidade de itens, páginas, automações e o nível de personalização. Na conversa inicial você conta o que precisa e recebe a proposta completa, sem compromisso.</p>
+          <p class="answer">O valor é sob consulta, depois de entender a sua necessidade. Depende do escopo: quantidade de itens, páginas, automações e nível de personalização. Na conversa inicial você conta o que precisa, vê a demonstração e recebe a proposta completa, sem compromisso.</p>
         </details>
         <details class="reveal">
-          <summary>Preciso ter site ou domínio próprio?<span class="plus" aria-hidden="true">+</span></summary>
-          <p class="answer">Não necessariamente. A solução pode funcionar por um link simples, pronto para divulgar no WhatsApp, no Instagram e em QR Code. Se um dia quiser um domínio próprio, dá para apontar para a mesma página.</p>
+          <summary>Qual é o prazo de entrega?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">O prazo é combinado na proposta, de acordo com o tamanho da solução. Soluções enxutas costumam sair rápido, e sistemas maiores são entregues por etapas, começando pela parte que resolve mais. Você sabe o prazo antes de começar, sem surpresa no meio do caminho.</p>
         </details>
         <details class="reveal">
-          <summary>Preciso entender de tecnologia?<span class="plus" aria-hidden="true">+</span></summary>
-          <p class="answer">Não. Você cuida do seu negócio e a GS cuida da parte digital. Na entrega, você recebe a orientação de uso e sabe exatamente como divulgar e atender pelo novo canal.</p>
+          <summary>Preciso passar a senha das minhas contas?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Não. Você não precisa passar senha de WhatsApp, Instagram ou de qualquer outra conta. A solução é construída e entregue para funcionar nos seus canais, e tudo continua na sua conta, sob o seu controle.</p>
         </details>
         <details class="reveal">
-          <summary>Dá para atualizar preços e itens depois?<span class="plus" aria-hidden="true">+</span></summary>
-          <p class="answer">Sim. A forma de atualização é combinada na proposta, de acordo com a sua rotina: ajustes pontuais quando precisar ou manutenção contínua para quem muda o catálogo com frequência.</p>
+          <summary>Funciona pelo celular?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Sim, foi pensado primeiro para o celular. Seu cliente abre pelo link, sem baixar aplicativo e sem criar conta, e você atende e acompanha tudo do seu aparelho, de onde estiver.</p>
         </details>
         <details class="reveal">
-          <summary>Vocês fazem sistema e aplicativo sob medida?<span class="plus" aria-hidden="true">+</span></summary>
-          <p class="answer">Sim. Para empresas que cresceram além da planilha, a GS constrói sistemas exclusivos para a rotina do negócio, reunindo controle, atendimento, vendas e gestão, e aplicativos com a sua marca para clientes pedirem e agendarem e para a equipe trabalhar pelo celular. O escopo é desenhado com você, por etapas, para começar pelo que resolve mais.</p>
+          <summary>Tem manutenção depois da entrega?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Tem, se você quiser. A manutenção é opcional e serve para atualizar itens, preços, horários e fazer ajustes conforme o negócio muda. Quem prefere cuidar sozinho recebe a orientação de uso na entrega.</p>
         </details>
         <details class="reveal">
-          <summary>Vocês atendem a minha cidade?<span class="plus" aria-hidden="true">+</span></summary>
-          <p class="answer">O atendimento é online, para todo o Brasil. Todo o processo, da conversa à entrega, acontece pelo WhatsApp e por chamadas, sem você precisar sair do seu negócio.</p>
+          <summary>Vocês atendem todo o Brasil?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Sim. O atendimento é online, para todo o Brasil. Todo o processo, da conversa à demonstração, personalização e entrega, acontece pelo WhatsApp e por chamadas, sem você precisar sair do seu negócio.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- FINAL CTA -->
+  <!-- CHAMADA FINAL -->
   <section aria-labelledby="final-title" style="padding-top:8px">
     <div class="wrap">
       <div class="final reveal">
-        <h2 id="final-title">Pronto para parar de perder pedido na conversa?</h2>
-        <p>Chama no WhatsApp, conta como o seu negócio funciona hoje e receba uma proposta sob medida. Sem compromisso e sem enrolação.</p>
-        <a class="btn btn-wa" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20uma%20proposta%20sob%20medida%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>
+        <h2 id="final-title">Pronto para parar de perder venda na conversa?</h2>
+        <p>Chama no WhatsApp, conta como o seu negócio funciona hoje e peça a demonstração do seu segmento. Sem compromisso, sem passar senha e sem enrolação.</p>
+        <a class="btn btn-main" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+          <svg width="21" height="21" aria-hidden="true"><use href="#i-wa"/></svg>
           Falar com a GS no WhatsApp
         </a>
-        <p class="alt">Prefere ver mais antes? Siga <a href="https://instagram.com/gsolucoes.comercial" target="_blank" rel="noopener">@gsolucoes.comercial</a> no Instagram.</p>
+        <p class="alt">WhatsApp (77) 99811-3337 · Siga <a href="https://instagram.com/gsolucoes.comercial" target="_blank" rel="noopener">@gsolucoes.comercial</a> no Instagram.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMONSTRACAO COMPLETA -->
+  <section id="demonstracao" aria-labelledby="demonstracao-title" style="padding-top:8px">
+    <div class="wrap">
+      <div class="final reveal">
+        <p class="sec-num">DEMONSTRAÇÃO COMPLETA</p>
+        <h2 id="demonstracao-title">Veja a GS funcionando antes de decidir.</h2>
+        <p>Abra nossa demonstração e teste catálogo, encomendas, cotação de transporte, guia do hóspede e recuperação de vendas pelo celular. Sem instalar nada.</p>
+        <a class="btn btn-main" href="/demonstracao/">
+          <svg width="21" height="21" aria-hidden="true"><use href="#i-play"/></svg>
+          Abrir demonstração
+        </a>
+        <p class="alt">38 serviços em 11 coleções, valor sob consulta. Depois de testar, chama no WhatsApp e pede a versão da sua rotina.</p>
       </div>
     </div>
   </section>
@@ -744,93 +958,495 @@
 
 <footer>
   <div class="wrap foot-in">
-    <p><strong style="color:var(--ink)">GS Soluções</strong> · Soluções digitais sob demanda, de Gustavo Silva.</p>
-    <p>
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true">GS</span>
+      <p><strong style="color:var(--ink)">GS Soluções</strong><br>Sistemas, automação e soluções digitais sob medida.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp (77) 99811-3337</a>
       <a href="https://instagram.com/gsolucoes.comercial" target="_blank" rel="noopener">Instagram @gsolucoes.comercial</a>
-      &nbsp;·&nbsp;
-      <a href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp</a>
-    </p>
+    </div>
   </div>
 </footer>
 
-<a class="float-wa" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20saber%20mais%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" aria-label="Falar com a GS Soluções no WhatsApp">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>
+<a class="float-wa" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" aria-label="Falar com a GS Soluções no WhatsApp">
+  <svg width="24" height="24" aria-hidden="true"><use href="#i-wa"/></svg>
   <span class="float-label">WhatsApp</span>
 </a>
 
+<!-- JANELA DE DEMONSTRAÇÃO -->
+<dialog class="demo-dialog" id="demo-dialog" aria-labelledby="dlg-title">
+  <div class="dlg-head">
+    <div>
+      <h3 id="dlg-title">Demonstração</h3>
+      <p id="dlg-sub"></p>
+    </div>
+    <button type="button" class="dlg-close" id="dlg-close" aria-label="Fechar demonstração">×</button>
+  </div>
+  <div class="dlg-body">
+    <p class="dlg-note">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:2px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <span>Exemplo demonstrativo com dados fictícios. A versão da sua empresa usa a sua marca, seus itens e suas regras.</span>
+    </p>
+
+    <!-- Transfer -->
+    <div class="demo-pane" id="pane-transfer" hidden>
+      <div class="field-row">
+        <div class="field">
+          <label for="tr-origem">Origem</label>
+          <select id="tr-origem">
+            <option>Aeroporto</option>
+            <option>Rodoviária</option>
+            <option>Centro da cidade</option>
+            <option>Hotel na praia</option>
+            <option>Endereço do cliente</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tr-destino">Destino</label>
+          <select id="tr-destino">
+            <option>Hotel na praia</option>
+            <option>Aeroporto</option>
+            <option>Rodoviária</option>
+            <option>Centro da cidade</option>
+            <option>Passeio turístico</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="tr-passageiros">Passageiros</label>
+          <input type="number" id="tr-passageiros" min="1" max="30" value="4">
+        </div>
+        <div class="field">
+          <label for="tr-horario">Horário de saída</label>
+          <input type="time" id="tr-horario" value="09:30">
+        </div>
+      </div>
+      <div class="field">
+        <label for="tr-nome">Nome do cliente (opcional)</label>
+        <input type="text" id="tr-nome" placeholder="Exemplo: Maria" autocomplete="off">
+      </div>
+      <button type="button" class="btn btn-main" id="tr-gerar" style="width:100%">Gerar cotação</button>
+      <div class="preview-box" id="tr-preview" aria-live="polite">Preencha os dados e toque em gerar cotação para ver a mensagem pronta.</div>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-dark" id="tr-copiar">Copiar mensagem</button>
+        <a class="btn btn-main" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20da%20ferramenta%20de%20cota%C3%A7%C3%A3o%20de%20transfer%20no%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20uma%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Quero essa para minha empresa</a>
+      </div>
+    </div>
+
+    <!-- Encomenda -->
+    <div class="demo-pane" id="pane-encomenda" hidden>
+      <div id="enc-items"></div>
+      <div class="field-row" style="margin-top:18px">
+        <div class="field">
+          <label for="enc-nome">Seu nome (opcional)</label>
+          <input type="text" id="enc-nome" placeholder="Exemplo: João" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="enc-retirada">Retirada</label>
+          <select id="enc-retirada">
+            <option>Retirar na loja</option>
+            <option>Entrega combinada</option>
+          </select>
+        </div>
+      </div>
+      <div class="preview-box" id="enc-preview" aria-live="polite"></div>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-dark" id="enc-copiar">Copiar pedido</button>
+        <a class="btn btn-main" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20da%20p%C3%A1gina%20de%20encomenda%20no%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20uma%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero essa para meu negócio</a>
+      </div>
+    </div>
+
+    <!-- Portaria -->
+    <div class="demo-pane" id="pane-portaria" hidden>
+      <div class="field">
+        <label for="por-busca">Buscar convidado na lista</label>
+        <input type="search" id="por-busca" placeholder="Digite um nome" autocomplete="off">
+      </div>
+      <p class="counter-line" id="por-counter" aria-live="polite"></p>
+      <div class="progress" aria-hidden="true"><i id="por-bar"></i></div>
+      <div id="por-list"></div>
+      <div class="dlg-actions" style="margin-top:20px">
+        <a class="btn btn-main" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20da%20portaria%20de%20aniversariantes%20no%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20saber%20mais%20para%20a%20minha%20casa." target="_blank" rel="noopener">Quero essa para minha casa</a>
+      </div>
+    </div>
+
+    <!-- Guia do hóspede -->
+    <div class="demo-pane" id="pane-guia" hidden>
+      <div class="tabs" role="tablist" aria-label="Seções do guia do hóspede">
+        <button type="button" class="tab-btn" role="tab" data-tab="wifi" aria-selected="true">Wi-Fi</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="cafe" aria-selected="false">Café da manhã</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="regras" aria-selected="false">Regras da casa</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="regiao" aria-selected="false">Dicas da região</button>
+      </div>
+      <div class="tab-panel" id="guia-panel" role="tabpanel" aria-live="polite"></div>
+      <div class="dlg-actions" style="margin-top:20px">
+        <a class="btn btn-main" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20do%20guia%20digital%20do%20h%C3%B3spede%20no%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20um%20para%20a%20minha%20pousada." target="_blank" rel="noopener">Quero esse para minha pousada</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <script>
 (function(){
+  "use strict";
   var WA = "https://wa.me/5577998113337?text=";
-  var cases = {
-    loja: {
-      h: "Vitrine digital que vende pelo WhatsApp",
-      p: "Seus produtos organizados com fotos, preços e categorias. O cliente escolhe com calma, monta o pedido e ele chega pronto na sua conversa, sem aquela troca infinita de mensagens.",
-      tags: ["Catálogo digital", "Vitrine de coleção", "Pedido organizado"],
-      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Tenho uma loja e quero uma vitrine digital para vender pelo WhatsApp. Pode me passar uma proposta?"
+
+  /* ---------- Marquee: duplica para rolagem contínua ---------- */
+  var track = document.getElementById("marquee-track");
+  if (track) { track.innerHTML += track.innerHTML; }
+
+  /* ---------- Seletor por segmento ---------- */
+  var segments = {
+    pousada: {
+      h: "Hóspede bem informado, recepção desafogada",
+      problem: "O hóspede pergunta a senha do Wi-Fi, o horário do café e o que fazer na região, sempre na hora em que a recepção está mais ocupada. E a reserva direta disputa com a comissão das plataformas.",
+      solution: "<b>Guia digital do hóspede</b> com Wi-Fi, horários, regras e dicas da região em um link elegante, mais página de reserva direta e mensagens prontas para antes, durante e depois da estadia.",
+      tags: ["Guia do hóspede", "Reserva direta", "Mensagens prontas"],
+      includes: ["Guia digital com a identidade da pousada", "Informações da casa sempre atualizadas", "Dicas da região que valorizam a estadia", "Botão direto para falar com a recepção", "Link e QR Code para o quarto e a recepção"],
+      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Tenho uma pousada ou hotel e quero pedir a demonstração do guia digital do hóspede."
     },
     comida: {
-      h: "Cardápio e encomenda sem confusão",
-      p: "Itens por unidade ou por quilo, quantidades, data e horário de retirada. O cliente monta a encomenda sozinho e você recebe o pedido completo, pronto para confirmar e produzir.",
-      tags: ["Cardápio digital", "Página de encomenda", "Pedido completo"],
-      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Trabalho com comida e encomendas e quero um cardápio digital com pedido pelo WhatsApp. Pode me passar uma proposta?"
+      h: "Encomenda completa, sem confusão no WhatsApp",
+      problem: "O cliente pergunta item por item, o pedido chega picado em várias mensagens e a produção precisa confirmar tudo de novo. Em data forte, como ceia e festa, a confusão vira erro e retrabalho.",
+      solution: "<b>Cardápio digital com página de encomenda</b>: o cliente monta o pedido com itens, quantidades e data de retirada, e ele chega completo e organizado na sua conversa, pronto para confirmar.",
+      tags: ["Cardápio digital", "Página de encomenda", "Pedido organizado"],
+      includes: ["Cardápio com fotos, itens e categorias", "Pedido por unidade ou por quilo", "Data e horário de retirada no pedido", "Mensagem final pronta no WhatsApp", "Atualização de itens conforme a temporada"],
+      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Trabalho com restaurante ou confeitaria e quero pedir a demonstração da página de encomenda."
     },
-    pousada: {
-      h: "Guia do hóspede que encanta e desafoga a recepção",
-      p: "Wi-Fi, horários, regras da casa, serviços e dicas da região em um link elegante que o hóspede abre no celular. Menos perguntas repetidas, mais experiência boa desde a chegada.",
-      tags: ["Guia do hóspede", "Informações da casa", "Dicas da região"],
-      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Tenho uma pousada e quero um guia do hóspede digital. Pode me passar uma proposta?"
+    moda: {
+      h: "Vitrine que vende no celular da cliente",
+      problem: "A coleção nova fica escondida no rolo de fotos do Instagram, a cliente pergunta preço e tamanho um por um e muita venda esfria antes de fechar.",
+      solution: "<b>Catálogo e vitrine digital</b> com coleções organizadas por categoria, tamanhos e disponibilidade. A cliente escolhe com calma e chama no WhatsApp já sabendo o que quer.",
+      tags: ["Catálogo digital", "Vitrine de coleção", "Recuperação de vendas"],
+      includes: ["Vitrine com a cara da sua loja", "Categorias, tamanhos e disponibilidade", "Botão de pedido direto no WhatsApp", "Página especial para lançamento e data comemorativa", "Roteiro para retomar conversa parada"],
+      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Tenho uma loja de moda e quero pedir a demonstração da vitrine digital."
     },
-    servico: {
-      h: "Agendamento e orçamento sem vai e volta",
-      p: "O cliente escolhe o horário ou descreve o serviço em um formulário inteligente, e você recebe tudo organizado para confirmar ou precificar. Sua agenda e seus orçamentos sob controle.",
-      tags: ["Agendamento online", "Orçamento pelo WhatsApp", "Respostas rápidas"],
-      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Sou prestador de serviço e quero organizar agendamento e orçamentos pelo WhatsApp. Pode me passar uma proposta?"
+    transfer: {
+      h: "Cotação rápida, mesmo de madrugada",
+      problem: "O cliente pede preço pelo WhatsApp, espera a resposta, compara com o concorrente e fecha com quem respondeu primeiro. Cotação manual, uma por uma, consome o dia de quem deveria estar dirigindo e vendendo.",
+      solution: "<b>Ferramenta de cotação pelo celular</b> que monta a proposta com origem, destino, passageiros e horário em segundos, pronta para enviar. E o histórico de clientes organizado para a próxima viagem.",
+      tags: ["Cotação pelo celular", "Mensagem pronta", "Histórico de clientes"],
+      includes: ["Ferramenta de cotação com os seus dados", "Mensagem de proposta pronta para enviar", "Organização de passageiros e embarques", "Retomada de quem pediu preço e sumiu", "Página de apresentação dos seus serviços"],
+      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Trabalho com transporte ou transfer e quero pedir a demonstração da ferramenta de cotação."
     },
-    gestao: {
-      h: "Gestão simples, enxergando os números",
-      p: "Planilhas e painéis feitos para o seu jeito de trabalhar: vendas, estoque, encomendas e financeiro em um lugar só, fácil de usar no celular e de entender de verdade. E quando a planilha ficar pequena, a gente evolui para um sistema exclusivo da sua empresa.",
-      tags: ["Planilhas sob medida", "Painel de gestão", "Sistema exclusivo"],
-      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Quero organizar a gestão do meu negócio, com planilha, painel ou sistema sob medida. Pode me passar uma proposta?"
+    noite: {
+      h: "Portaria organizada e aniversariante valorizado",
+      problem: "Lista de convidados no papel ou em planilha solta, benefício do aniversariante contado de cabeça e a casa sem saber, em tempo real, quantos convidados de cada grupo realmente entraram.",
+      solution: "<b>Portaria digital de aniversariantes</b> com lista por grupo, confirmação de presença na tela e acompanhamento do benefício conforme os convidados chegam. A casa enxerga a noite acontecendo.",
+      tags: ["Portaria digital", "Lista por grupo", "Benefício por presença"],
+      includes: ["Lista de convidados por aniversariante", "Confirmação de presença rápida na portaria", "Contador de presenças em tempo real", "Acompanhamento do benefício combinado", "Visão da noite para a gestão da casa"],
+      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Trabalho com casa noturna ou evento e quero pedir a demonstração da portaria de aniversariantes."
     },
-    empresa: {
-      h: "Sistema exclusivo e aplicativo com a sua marca",
-      p: "Sua empresa para de se adaptar a ferramenta genérica. A GS constrói o sistema sob medida para a sua rotina, com controle, atendimento, vendas e gestão em um só lugar, e o aplicativo para clientes pedirem e agendarem e para a equipe trabalhar pelo celular.",
-      tags: ["Sistema exclusivo", "Aplicativo da empresa", "CRM e automação"],
-      msg: "Olá, Gustavo! Vim pelo site da GS Soluções e quero saber mais sobre um sistema exclusivo ou aplicativo para a minha empresa. Pode me passar uma proposta?"
+    saude: {
+      h: "Agenda cheia sem bagunça na recepção",
+      problem: "Marcação, remarcação e confirmação tomam o telefone e o WhatsApp da recepção o dia inteiro. Horário vazio por falta aparece tarde demais para ser preenchido.",
+      solution: "<b>Agendamento online</b> com horários disponíveis na tela do aluno ou paciente, confirmação organizada e lembretes que reduzem a falta. A recepção volta a atender gente, não a apagar incêndio.",
+      tags: ["Agendamento online", "Confirmação organizada", "Lembretes"],
+      includes: ["Página de agendamento com a sua marca", "Horários por profissional, instrutor ou sala", "Confirmação pronta no WhatsApp", "Lembrete antes do horário marcado", "Visão simples da agenda do dia"],
+      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Trabalho com autoescola ou clínica e quero pedir a demonstração do agendamento online."
+    },
+    outro: {
+      h: "O seu gargalo vira a nossa pauta",
+      problem: "Cada negócio tem um ponto onde a venda trava: orçamento que demora, pedido que se perde, cliente que não volta, controle que vive na cabeça de uma pessoa só.",
+      solution: "A GS desenha a <b>solução sob medida</b> a partir da sua rotina: sistema, aplicativo, automação, página ou painel. Começa pequeno, pelo que resolve mais, e cresce com o negócio.",
+      tags: ["Solução sob medida", "Sistema exclusivo", "Automação"],
+      includes: ["Conversa para mapear o gargalo real", "Demonstração ligada à sua rotina", "Escopo e valor combinados antes", "Entrega por etapas, sem travar a operação", "Suporte e evolução quando fizer sentido"],
+      msg: "Olá, Gustavo! Vim pelo site da GS Soluções e quero pedir uma demonstração para o meu tipo de negócio."
     }
   };
+
   var chips = document.querySelectorAll(".chip");
-  var h = document.getElementById("picker-h");
-  var p = document.getElementById("picker-p");
-  var tags = document.getElementById("picker-tags");
-  var cta = document.getElementById("picker-cta");
+  var segContent = document.getElementById("seg-content");
+  var segH = document.getElementById("seg-h");
+  var segProblem = document.getElementById("seg-problem");
+  var segSolution = document.getElementById("seg-solution");
+  var segTags = document.getElementById("seg-tags");
+  var segIncludes = document.getElementById("seg-includes");
+  var segCta = document.getElementById("seg-cta");
+  var checkSvg = '<svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>';
 
-  function select(key){
-    var c = cases[key];
-    if(!c) return;
-    chips.forEach(function(ch){ ch.setAttribute("aria-pressed", ch.dataset.case === key ? "true" : "false"); });
-    h.textContent = c.h;
-    p.textContent = c.p;
-    tags.innerHTML = "";
-    c.tags.forEach(function(t){
-      var s = document.createElement("span");
-      s.textContent = t;
-      tags.appendChild(s);
+  function renderSegment(key){
+    var s = segments[key];
+    if (!s) return;
+    chips.forEach(function(ch){ ch.setAttribute("aria-pressed", ch.dataset.seg === key ? "true" : "false"); });
+    segH.textContent = s.h;
+    segProblem.textContent = s.problem;
+    segSolution.innerHTML = s.solution;
+    segTags.innerHTML = "";
+    s.tags.forEach(function(t){
+      var li = document.createElement("li");
+      li.textContent = t;
+      segTags.appendChild(li);
     });
-    cta.href = WA + encodeURIComponent(c.msg);
+    segIncludes.innerHTML = "";
+    s.includes.forEach(function(t){
+      var li = document.createElement("li");
+      li.innerHTML = checkSvg + "<span></span>";
+      li.querySelector("span").textContent = t;
+      segIncludes.appendChild(li);
+    });
+    segCta.href = WA + encodeURIComponent(s.msg);
   }
-  chips.forEach(function(ch){
-    ch.addEventListener("click", function(){ select(ch.dataset.case); });
-  });
-  select("loja");
 
+  chips.forEach(function(ch){
+    ch.addEventListener("click", function(){
+      if (ch.getAttribute("aria-pressed") === "true") return;
+      segContent.classList.add("switching");
+      setTimeout(function(){
+        renderSegment(ch.dataset.seg);
+        segContent.classList.remove("switching");
+      }, 200);
+    });
+  });
+  renderSegment("pousada");
+
+  /* ---------- Brilho que segue o toque nos cartões ---------- */
+  document.querySelectorAll(".card").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+      card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+    });
+  });
+
+  /* ---------- Janela de demonstração ---------- */
+  var dialog = document.getElementById("demo-dialog");
+  var dlgTitle = document.getElementById("dlg-title");
+  var dlgSub = document.getElementById("dlg-sub");
+  var demoMeta = {
+    transfer:  { title: "Ferramenta de cotação de transfer", sub: "Monte a cotação e veja a mensagem pronta para o cliente." },
+    encomenda: { title: "Página de encomenda", sub: "Monte o pedido e veja como ele chega organizado." },
+    portaria:  { title: "Portaria de aniversariantes", sub: "Busque, confirme presenças e acompanhe a noite." },
+    guia:      { title: "Guia digital do hóspede", sub: "Navegue pelas abas que o hóspede consulta no celular." }
+  };
+
+  function openDemo(key){
+    var meta = demoMeta[key];
+    if (!meta) return;
+    dlgTitle.textContent = meta.title;
+    dlgSub.textContent = meta.sub;
+    document.querySelectorAll(".demo-pane").forEach(function(p){ p.hidden = p.id !== "pane-" + key; });
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+  }
+  document.querySelectorAll("[data-demo]").forEach(function(btn){
+    btn.addEventListener("click", function(){ openDemo(btn.dataset.demo); });
+  });
+  document.getElementById("dlg-close").addEventListener("click", function(){ dialog.close(); });
+  dialog.addEventListener("click", function(e){
+    if (e.target === dialog) dialog.close();
+  });
+
+  function copyText(text, btn){
+    function done(){
+      var old = btn.textContent;
+      btn.textContent = "Copiado";
+      setTimeout(function(){ btn.textContent = old; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  /* ---------- Demo: transfer ---------- */
+  var trPreview = document.getElementById("tr-preview");
+  var trMessage = "";
+  document.getElementById("tr-gerar").addEventListener("click", function(){
+    var origem = document.getElementById("tr-origem").value;
+    var destino = document.getElementById("tr-destino").value;
+    var passageiros = document.getElementById("tr-passageiros").value || "1";
+    var horario = document.getElementById("tr-horario").value;
+    var nome = document.getElementById("tr-nome").value.trim();
+    var saudacao = nome ? "Olá, " + nome + "! " : "Olá! ";
+    trMessage =
+      saudacao + "Segue a cotação do seu transfer:\n\n" +
+      "Origem: " + origem + "\n" +
+      "Destino: " + destino + "\n" +
+      "Passageiros: " + passageiros + "\n" +
+      (horario ? "Horário de saída: " + horario + "\n" : "") +
+      "\nVeículo confortável, motorista identificado e acompanhamento até o embarque. Para reservar, é só confirmar por aqui.";
+    trPreview.textContent = trMessage;
+  });
+  document.getElementById("tr-copiar").addEventListener("click", function(){
+    if (!trMessage) { document.getElementById("tr-gerar").click(); }
+    copyText(trMessage, this);
+  });
+
+  /* ---------- Demo: encomenda ---------- */
+  var encData = [
+    { name: "Prato principal da casa", note: "Por quilo, serve a família", qty: 0 },
+    { name: "Acompanhamento especial", note: "Por quilo", qty: 0 },
+    { name: "Salada fresca do dia", note: "Porção grande", qty: 0 },
+    { name: "Sobremesa artesanal", note: "Unidade", qty: 0 },
+    { name: "Bolo de festa", note: "Sob encomenda", qty: 0 }
+  ];
+  var encWrap = document.getElementById("enc-items");
+  var encPreview = document.getElementById("enc-preview");
+  var encMessage = "";
+
+  function renderEncomenda(){
+    encWrap.innerHTML = "";
+    encData.forEach(function(item, idx){
+      var row = document.createElement("div");
+      row.className = "qty-row";
+      row.innerHTML =
+        '<div class="qi"><b></b><small></small></div>' +
+        '<div class="qty-ctrl">' +
+          '<button type="button" class="qty-btn" data-act="minus" aria-label="Diminuir quantidade">−</button>' +
+          '<span class="qty-num" aria-live="polite">' + item.qty + '</span>' +
+          '<button type="button" class="qty-btn" data-act="plus" aria-label="Aumentar quantidade">+</button>' +
+        '</div>';
+      row.querySelector("b").textContent = item.name;
+      row.querySelector("small").textContent = item.note;
+      row.querySelectorAll(".qty-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if (btn.dataset.act === "plus") item.qty = Math.min(item.qty + 1, 20);
+          else item.qty = Math.max(item.qty - 1, 0);
+          renderEncomenda();
+        });
+      });
+      encWrap.appendChild(row);
+    });
+    updateEncomendaPreview();
+  }
+
+  function updateEncomendaPreview(){
+    var chosen = encData.filter(function(i){ return i.qty > 0; });
+    var nome = document.getElementById("enc-nome").value.trim();
+    var retirada = document.getElementById("enc-retirada").value;
+    if (!chosen.length) {
+      encMessage = "";
+      encPreview.textContent = "Toque no botão de mais para montar o pedido e ver a mensagem que a empresa recebe.";
+      return;
+    }
+    var lines = chosen.map(function(i){ return "• " + i.qty + "x " + i.name; });
+    encMessage =
+      "Olá! Quero fazer uma encomenda:\n\n" +
+      lines.join("\n") + "\n\n" +
+      "Retirada: " + retirada +
+      (nome ? "\nNome: " + nome : "") +
+      "\n\nPode confirmar a disponibilidade e o horário?";
+    encPreview.textContent = encMessage;
+  }
+  document.getElementById("enc-nome").addEventListener("input", updateEncomendaPreview);
+  document.getElementById("enc-retirada").addEventListener("change", updateEncomendaPreview);
+  document.getElementById("enc-copiar").addEventListener("click", function(){
+    if (encMessage) copyText(encMessage, this);
+  });
+  renderEncomenda();
+
+  /* ---------- Demo: portaria ---------- */
+  var guests = [
+    { name: "Ana Beatriz", group: "Aniversariante Marina", present: true },
+    { name: "Carlos Eduardo", group: "Aniversariante Marina", present: true },
+    { name: "Fernanda Lima", group: "Aniversariante Marina", present: false },
+    { name: "João Pedro", group: "Aniversariante Marina", present: false },
+    { name: "Larissa Souza", group: "Aniversariante Rafael", present: true },
+    { name: "Matheus Alves", group: "Aniversariante Rafael", present: false },
+    { name: "Paula Ribeiro", group: "Aniversariante Rafael", present: false },
+    { name: "Thiago Martins", group: "Lista da casa", present: false }
+  ];
+  var porList = document.getElementById("por-list");
+  var porCounter = document.getElementById("por-counter");
+  var porBar = document.getElementById("por-bar");
+  var porBusca = document.getElementById("por-busca");
+
+  function renderPortaria(){
+    var term = porBusca.value.trim().toLowerCase();
+    porList.innerHTML = "";
+    var visible = guests.filter(function(g){ return g.name.toLowerCase().indexOf(term) !== -1; });
+    if (!visible.length) {
+      porList.innerHTML = '<p style="color:var(--muted);padding:16px 0">Nenhum convidado encontrado com esse nome.</p>';
+    }
+    visible.forEach(function(g){
+      var row = document.createElement("div");
+      row.className = "guest-row";
+      row.innerHTML =
+        '<div class="gi"><b></b><small></small></div>' +
+        '<button type="button" class="presence-btn" aria-pressed="' + g.present + '">' +
+          (g.present ? "Presente" : "Confirmar presença") +
+        '</button>';
+      row.querySelector("b").textContent = g.name;
+      row.querySelector("small").textContent = g.group;
+      row.querySelector(".presence-btn").addEventListener("click", function(){
+        g.present = !g.present;
+        renderPortaria();
+      });
+      porList.appendChild(row);
+    });
+    var present = guests.filter(function(g){ return g.present; }).length;
+    porCounter.innerHTML = "<b>" + present + " de " + guests.length + "</b> convidados já entraram nesta demonstração.";
+    porBar.style.width = (guests.length ? Math.round(present / guests.length * 100) : 0) + "%";
+  }
+  porBusca.addEventListener("input", renderPortaria);
+  renderPortaria();
+
+  /* ---------- Demo: guia do hóspede ---------- */
+  var guiaData = {
+    wifi: {
+      title: "Wi-Fi da casa",
+      body: "Rede e senha aparecem aqui, grandes e fáceis de copiar, sem o hóspede precisar descer até a recepção.",
+      items: ["Rede: Pousada_Exemplo", "Senha: bemvindo2026", "Suporte: botão da recepção no guia"]
+    },
+    cafe: {
+      title: "Café da manhã",
+      body: "Horários e o que é servido, com aviso de itens sob encomenda para quem tem restrição alimentar.",
+      items: ["Todos os dias, das 7h às 10h", "Frutas, pães, bolos e tapioca na hora", "Avise a recepção sobre restrições"]
+    },
+    regras: {
+      title: "Regras da casa",
+      body: "O essencial, escrito com gentileza: horários, silêncio, piscina e check-out, sem parecer um cartaz de proibições.",
+      items: ["Check-out até o meio-dia", "Silêncio a partir das 22h", "Piscina aberta das 8h às 20h"]
+    },
+    regiao: {
+      title: "Dicas da região",
+      body: "Praias, restaurantes, passeios e serviços que a pousada recomenda, com botão para pedir indicação ou reserva.",
+      items: ["Passeios que valem o dia", "Onde comer perto da pousada", "Transfer e locação indicados pela casa"]
+    }
+  };
+  var guiaPanel = document.getElementById("guia-panel");
+  function renderGuia(key){
+    var d = guiaData[key];
+    if (!d) return;
+    document.querySelectorAll(".tab-btn").forEach(function(b){
+      b.setAttribute("aria-selected", b.dataset.tab === key ? "true" : "false");
+    });
+    guiaPanel.innerHTML = "<h4></h4><p></p><ul></ul>";
+    guiaPanel.querySelector("h4").textContent = d.title;
+    guiaPanel.querySelector("p").textContent = d.body;
+    var ul = guiaPanel.querySelector("ul");
+    d.items.forEach(function(t){
+      var li = document.createElement("li");
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+  }
+  document.querySelectorAll(".tab-btn").forEach(function(b){
+    b.addEventListener("click", function(){ renderGuia(b.dataset.tab); });
+  });
+  renderGuia("wifi");
+
+  /* ---------- Entrada suave das seções ---------- */
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     revealEls.forEach(function(el){ io.observe(el); });
   } else {
     revealEls.forEach(function(el){ el.classList.add("in"); });
