@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="GS Soluções: catálogos, cardápios, vitrines, guias de hóspede, agendamento, orçamentos e gestão digital sob demanda para pessoas, autônomos e empresas." />
+<meta name="description" content="GS Soluções: catálogos, cardápios, vitrines, guias de hóspede, agendamento, orçamentos, sistemas exclusivos, aplicativos e gestão digital sob demanda para pessoas, autônomos e empresas." />
 <link rel="icon" href="data:," />
 <title>GS Soluções — Soluções digitais sob demanda</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -189,6 +189,33 @@
   .card .for{margin-top:16px;font-size:.85rem;font-weight:700;color:var(--mint-deep)}
   @media (prefers-color-scheme: dark){ .card .for{color:var(--mint)} }
 
+  /* featured services: sistemas e aplicativo */
+  .featured{display:grid;gap:18px;margin-top:18px}
+  @media(min-width:860px){ .featured{grid-template-columns:1fr 1fr} }
+  .feature-card{
+    position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:32px;
+    background:
+      radial-gradient(420px 260px at 100% -10%,rgba(47,230,167,.3),transparent 62%),
+      linear-gradient(155deg,var(--navy-2),var(--navy-3));
+    display:flex;flex-direction:column;
+  }
+  .feature-card .icon{
+    width:58px;height:58px;border-radius:17px;display:grid;place-items:center;margin-bottom:20px;
+    background:rgba(47,230,167,.16);border:1px solid rgba(47,230,167,.45);color:var(--mint);
+  }
+  .feature-card .tag{
+    position:absolute;top:26px;right:26px;padding:6px 13px;border-radius:999px;
+    border:1px solid rgba(47,230,167,.55);color:var(--mint-soft);
+    font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .feature-card h3{font-size:1.5rem;margin-bottom:11px;max-width:12em}
+  .feature-card p{color:#cfe2ec;font-size:1rem}
+  .feature-card ul{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:11px;color:#e3f0f5;font-weight:600;font-size:.96rem}
+  .feature-card li{display:flex;gap:11px;align-items:flex-start}
+  .feature-card li svg{color:var(--mint);flex:none;margin-top:3px}
+  .feature-card .btn{align-self:flex-start;margin-top:auto}
+  @media(max-width:520px){ .feature-card{padding:26px} .feature-card .tag{position:static;align-self:flex-start;margin-bottom:16px;order:-1} }
+
   /* steps */
   .steps-sec{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 70%,var(--navy-3) 100%);color:#fff}
   .steps-sec .sec-head p{color:#b9d2df}
@@ -336,7 +363,7 @@
       <div>
         <span class="hero-badge"><i aria-hidden="true"></i> Atendimento online para todo o Brasil</span>
         <h1>Seu negócio vendendo e se organizando <span class="hl">pelo celular</span>, sem complicação.</h1>
-        <p class="lead">A GS Soluções cria catálogos, cardápios, vitrines, guias de hóspede, agendamentos e ferramentas de gestão sob medida para pessoas, autônomos e empresas. O cliente pede, agenda ou pede orçamento, e tudo chega organizado no seu WhatsApp.</p>
+        <p class="lead">A GS Soluções cria catálogos, cardápios, vitrines, guias de hóspede, agendamentos, sistemas exclusivos e aplicativos sob medida para pessoas, autônomos e empresas. O cliente pede, agenda ou pede orçamento, e tudo chega organizado no seu WhatsApp.</p>
         <div class="hero-actions">
           <a class="btn btn-wa" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20saber%20mais%20sobre%20uma%20solu%C3%A7%C3%A3o%20digital%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>
@@ -402,6 +429,7 @@
           <button type="button" class="chip" data-case="pousada" aria-pressed="false">Pousada e hotel</button>
           <button type="button" class="chip" data-case="servico" aria-pressed="false">Autônomo e prestador</button>
           <button type="button" class="chip" data-case="gestao" aria-pressed="false">Organizar a gestão</button>
+          <button type="button" class="chip" data-case="empresa" aria-pressed="false">Sistema ou app para minha empresa</button>
         </div>
         <div class="picker-out">
           <div>
@@ -477,6 +505,34 @@
           <h3>Recuperação de vendas</h3>
           <p>Estratégia e roteiros para retomar orçamentos e conversas paradas no WhatsApp e transformar interesse antigo em venda nova.</p>
           <p class="for">Para quem tem conversa parada</p>
+        </article>
+      </div>
+
+      <div class="featured">
+        <article class="feature-card reveal">
+          <span class="tag">Sob medida</span>
+          <div class="icon"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 8-2 2.5L10 13M14 8l2 2.5-2 2.5"/></svg></div>
+          <h3>Sistemas exclusivos para sua empresa</h3>
+          <p>Um sistema desenhado para a rotina real da sua empresa, e não o contrário. Controle, atendimento, vendas e gestão em um só lugar, sem pagar por função que ninguém usa e sem depender de planilha solta para cada coisa.</p>
+          <ul>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Clientes, pedidos, estoque e financeiro conectados</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>CRM para acompanhar orçamentos e retornos</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Automação das tarefas repetidas do dia a dia</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo%21%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20saber%20mais%20sobre%20um%20sistema%20exclusivo%20para%20a%20minha%20empresa.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Quero um sistema exclusivo</a>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="tag">Com a sua marca</span>
+          <div class="icon"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><rect x="10" y="6" width="4" height="4" rx="1"/></svg></div>
+          <h3>Aplicativo da sua empresa</h3>
+          <p>Um aplicativo com a cara do seu negócio para o cliente pedir, agendar e acompanhar tudo pelo celular. E para a sua equipe consultar, atualizar e atender de onde estiver, sem depender do computador da loja.</p>
+          <ul>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cliente pede, agenda e acompanha pelo celular</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Equipe trabalhando de qualquer lugar</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sua marca na tela inicial do cliente</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/5577998113337?text=Ol%C3%A1%2C%20Gustavo%21%20Vim%20pelo%20site%20da%20GS%20Solu%C3%A7%C3%B5es%20e%20quero%20saber%20mais%20sobre%20um%20aplicativo%20para%20a%20minha%20empresa.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Quero um aplicativo</a>
         </article>
       </div>
     </div>
@@ -659,6 +715,10 @@
           <p class="answer">Sim. A forma de atualização é combinada na proposta, de acordo com a sua rotina: ajustes pontuais quando precisar ou manutenção contínua para quem muda o catálogo com frequência.</p>
         </details>
         <details class="reveal">
+          <summary>Vocês fazem sistema e aplicativo sob medida?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Sim. Para empresas que cresceram além da planilha, a GS constrói sistemas exclusivos para a rotina do negócio, reunindo controle, atendimento, vendas e gestão, e aplicativos com a sua marca para clientes pedirem e agendarem e para a equipe trabalhar pelo celular. O escopo é desenhado com você, por etapas, para começar pelo que resolve mais.</p>
+        </details>
+        <details class="reveal">
           <summary>Vocês atendem a minha cidade?<span class="plus" aria-hidden="true">+</span></summary>
           <p class="answer">O atendimento é online, para todo o Brasil. Todo o processo, da conversa à entrega, acontece pelo WhatsApp e por chamadas, sem você precisar sair do seu negócio.</p>
         </details>
@@ -728,9 +788,15 @@
     },
     gestao: {
       h: "Gestão simples, enxergando os números",
-      p: "Planilhas e painéis feitos para o seu jeito de trabalhar: vendas, estoque, encomendas e financeiro em um lugar só, fácil de usar no celular e de entender de verdade.",
-      tags: ["Planilhas sob medida", "Painel de gestão", "Controle de estoque"],
-      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Quero organizar a gestão do meu negócio com planilha ou painel sob medida. Pode me passar uma proposta?"
+      p: "Planilhas e painéis feitos para o seu jeito de trabalhar: vendas, estoque, encomendas e financeiro em um lugar só, fácil de usar no celular e de entender de verdade. E quando a planilha ficar pequena, a gente evolui para um sistema exclusivo da sua empresa.",
+      tags: ["Planilhas sob medida", "Painel de gestão", "Sistema exclusivo"],
+      msg: "Olá, Gustavo! Vim pelo site da GS Soluções. Quero organizar a gestão do meu negócio, com planilha, painel ou sistema sob medida. Pode me passar uma proposta?"
+    },
+    empresa: {
+      h: "Sistema exclusivo e aplicativo com a sua marca",
+      p: "Sua empresa para de se adaptar a ferramenta genérica. A GS constrói o sistema sob medida para a sua rotina, com controle, atendimento, vendas e gestão em um só lugar, e o aplicativo para clientes pedirem e agendarem e para a equipe trabalhar pelo celular.",
+      tags: ["Sistema exclusivo", "Aplicativo da empresa", "CRM e automação"],
+      msg: "Olá, Gustavo! Vim pelo site da GS Soluções e quero saber mais sobre um sistema exclusivo ou aplicativo para a minha empresa. Pode me passar uma proposta?"
     }
   };
   var chips = document.querySelectorAll(".chip");
